@@ -183,8 +183,8 @@
   // Προφίλ: ίδιο μενού, διαφορετικές ποσότητες. map: γεύμα → γεύμα που τρώει εκείνος/εκείνη στη θέση του.
   // scale: συντελεστής ποσότητας ανά ομάδα τροφίμων (ισχύει μόνο για τα αρχικά γεύματα του προγράμματος).
   const PROF = {
-    k: { name: 'Κωνσταντίνος', map: {}, scale: null },
-    m: { name: 'Μανταλένα', map: { pr_avocado: 'pr_avo_toast', sn_egg_carrot: 'sn_rc_cheese', l_spanakorizo: 'l_greens' },
+    k: { name: 'Κωνσταντίνος', voc: 'Κωνσταντίνε', map: {}, scale: null },
+    m: { name: 'Μανταλένα', voc: 'Μανταλένα', map: { pr_avocado: 'pr_avo_toast', sn_egg_carrot: 'sn_rc_cheese', l_spanakorizo: 'l_greens' },
       scale: { starch: 0.62, fruit: 0.9, prot: 0.82, fat: 0.85, veg: 1 } }
   };
   const GRP = {

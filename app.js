@@ -207,7 +207,7 @@ let factI = (TODAY * 7) % C.facts.length;
 function renderToday() {
   const n = TODAY, d = dateOf(n), t = dayT(n), e = dayT(n, true), dc = doneCount(n), st = streak();
   const hr = new Date().getHours();
-  $('tHi').textContent = hr < 12 ? 'Καλημέρα!' : hr < 18 ? 'Καλό απόγευμα!' : 'Καλησπέρα!';
+  $('tHi').textContent = (hr < 12 ? 'Καλημέρα' : hr < 18 ? 'Καλό απόγευμα' : 'Καλησπέρα') + ' ' + PROF[PK].voc + '!';
   $('tTitle').textContent = 'Μέρα ' + n;
   $('tDate').textContent = WDL[d.getDay()] + ' · Εβδομάδα ' + Math.ceil(n / 7) + (CYC ? ' · ' + (CYC + 1) + 'ος κύκλος' : '');
   const sk = `${ic('flame', 'width:16px;height:16px')} ${st} ${st === 1 ? 'μέρα' : 'μέρες'} σερί`;
