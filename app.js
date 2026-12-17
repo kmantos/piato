@@ -52,10 +52,8 @@ const ic = (n, s = '') => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"
 
 const MB = Object.fromEntries(M.map(m => [m.id, m]));
 const SLOTS = [['b', 'Πρωινό', '#7dd3fc', 'sun'], ['s1', 'Δεκατιανό', '#2dd4bf', 'apple'], ['l', 'Μεσημεριανό', '#60a5fa', 'plate'], ['s2', 'Απογευματινό', '#a5b4fc', 'cup'], ['d', 'Βραδινό', '#818cf8', 'moon']];
-const THM = { k: { ring2: '#22d3ee', ring3: '#ff6b81' }, m: { '#3b82f6': '#e597b6', '#60a5fa': '#f0b4cb', '#7dd3fc': '#f6c5d8', '#22d3ee': '#f0c3db', '#a5b4fc': '#e3c6ef', '#818cf8': '#d2b4ec', '#9db0d1': '#d8b9c7', '#eaf1ff': '#fdf2f6', '#050a18': '#140b11', ring2: '#d2b4ec', ring3: '#2dd4bf' } };
+const THM = { k: { ring2: '#22d3ee', ring3: '#ff6b81' } };
 const cc = h => (THM[PK] || {})[h] || (THM.k[h]) || h;
-const applyTheme = () => { document.documentElement.dataset.theme = PK === 'm' ? 'pink' : ''; const mt = document.querySelector('meta[name=theme-color]'); if (mt) mt.content = PK === 'm' ? '#140b11' : '#050a18'; };
-applyTheme();
 const BASE = { b: 'b', s1: 's', l: 'l', s2: 's', d: 'd' };
 const TIMES = Object.fromEntries(SLOTS.map(([s], i) => [s, C.calc.split[i][1]]));
 const WD = ['Κυρ', 'Δευ', 'Τρι', 'Τετ', 'Πεμ', 'Παρ', 'Σαβ'];
@@ -504,7 +502,7 @@ document.addEventListener('click', e => {
   if (!b) { if (e.target === $('modal')) $('modal').classList.remove('on'); if (!e.target.closest('#sheet')) { $('sheet').classList.remove('on'); } return; }
   if (b.id === 'more') { const on = $('sheet').classList.toggle('on'); b.setAttribute('aria-expanded', on); return; }
   if (b.dataset.prof) { // αλλαγή προφίλ
-    if (b.dataset.prof !== PK) { PK = b.dataset.prof; try { localStorage.setItem('piato.prof', PK); } catch (e) {} C = mkC(PK); calcT(); applyTheme(); renderProf(); rerender(); toast('check', 'Προφίλ: ' + PROF[PK].name); }
+    if (b.dataset.prof !== PK) { PK = b.dataset.prof; try { localStorage.setItem('piato.prof', PK); } catch (e) {} C = mkC(PK); calcT(); renderProf(); rerender(); toast('check', 'Προφίλ: ' + PROF[PK].name); }
     return;
   }
   if (b.dataset.rec) openRecipe(b.dataset.rec);
