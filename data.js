@@ -111,7 +111,7 @@
     // ΜΕΣΗΜΕΡΙΑΝΑ (~550-630)
     m('l_chicken_rice', 'l', 'Κοτόπουλο μαριναρισμένο στο air fryer με ρύζι & σαλάτα', [['chicken', 150], ['oil', 9], ['lemon', 15], ['rice', 50], ['yog', 50], ...salad], { recipe: 'r_chicken_rice' }),
     m('l_lentils', 'l', 'Φακές σούπα με καρότο, ψωμί & φέτα light', [['lentils', 80], ['carrot', 70], ['onion', 50], ['tomcan', 100], ['oil', 9], ['bread', 30], ['feta', 20]], { recipe: 'r_lentils', batch: true }),
-    m('l_arakas', 'l', 'Αρακάς λαδερός με πατάτα & καρότο, φέτα light & ψωμί', [['peas', 220], ['potato', 120], ['carrot', 70], ['onion', 50], ['tomcan', 100], ['oil', 9], ['feta', 40], ['bread', 30]], { recipe: 'r_arakas', batch: true }),
+    m('l_arakas', 'l', 'Αρακάς λαδερός με πατάτα & καρότο, φέτα light & ψωμί', [['peas', 125], ['potato', 120], ['carrot', 70], ['onion', 50], ['tomcan', 100], ['oil', 9], ['feta', 40], ['bread', 50]], { recipe: 'r_arakas', batch: true }),
     m('l_salmon_pot', 'l', 'Σολομός φούρνου με λεμόνι, baby πατάτες & σαλάτα', [['salmon', 150], ['potato', 150], ['oil', 9], ['lemon', 15], ['lettuce', 50], ['tomato', 120], ['carrot', 50]], { recipe: 'r_salmon_pot' }),
     m('l_bream_greens', 'l', 'Τσιπούρα σχάρας με χόρτα & βραστές πατάτες, λαδολέμονο', [['bream', 180], ['greens', 200], ['potato', 200], ['oil', 9], ['lemon', 15]], { recipe: 'r_bream_grill' }),
     m('l_bream_veg', 'l', 'Τσιπούρα στο φούρνο με πατάτα, καρότο & ντομάτα', [['bream', 180], ['potato', 200], ['carrot', 70], ['tomato', 100], ['onion', 50], ['oil', 9], ['lemon', 15]], { recipe: 'r_bream_oven' }),
