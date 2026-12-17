@@ -152,7 +152,7 @@ function hh(id, g) {
   const x = F[id];
   if (x.per) return { q: g + ' ' + (PCS[id] ? PCS[id][g === 1 ? 0 : 1] : 'τεμ.'), h: '', tags: [] };
   const tags = [];
-  if (x.st === 'ωμό') tags.push(['', 'ωμό βάρος']); else if (x.st === 'μαγειρεμένο') tags.push(['c', 'μαγειρεμένο']); else if (x.st === 'καθαρό') tags.push(['c', 'καθαρό βάρος']);
+  if (x.st === 'ωμό') tags.push(['', 'ωμό βάρος']); else if (x.st === 'μαγειρεμένο') tags.push(['c', 'μαγειρεμένο']); else if (x.st === 'καθαρό') tags.push(['c', 'καθαρό βάρος']); else if (x.st === 'κατεψυγμένο') tags.push(['', 'ωμό βάρος, κατεψυγμένο']);
   let h = '';
   if (x.ck) {
     const cg = Math.round(g * x.ck[0] / 5) * 5;
