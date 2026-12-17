@@ -306,7 +306,7 @@ function renderRecipes() {
 // ---------- ΨΩΝΙΑ
 let shopW = Math.max(0, weekOf(TODAY));
 const PCS = { chburger: ['μπιφτέκι', 'μπιφτέκια'], muffin: ['μάφιν', 'μάφιν'], oatbar: ['μπάρα', 'μπάρες'] };
-const PACK = { chslice: [100, 'συσκ. 100 γρ.'] };
+const PACK = { chslice: [100, 'συσκ. 100 γρ.'], peas: [450, 'σακ. 450 γρ.'] };
 const PIECE = { chslice: 15, egg: 50, banana: 120, apple: 160, orange: 160, mand: 80, pear: 170, kiwi: 75, tomato: 120, carrot: 70, zucchini: 200, onion: 100, potato: 150, sweetpot: 200, pita: 85, bun: 70, tortilla: 60, tuna: 112, avocado: 200 };
 const PIECEN = { chslice: 'φέτες', egg: 'αυγά', banana: 'μπανάνες', apple: 'μήλα', orange: 'πορτοκάλια', mand: 'μανταρίνια', pear: 'αχλάδια', kiwi: 'ακτινίδια', tomato: 'ντομάτες', carrot: 'καρότα', zucchini: 'κολοκυθάκια', onion: 'κρεμμύδια', potato: 'πατάτες', sweetpot: 'γλυκοπατάτες', pita: 'πίτες', bun: 'ψωμάκια', tortilla: 'τορτίγιες', tuna: 'κονσέρβες', avocado: 'αβοκάντο' };
 function shopList(wi) {

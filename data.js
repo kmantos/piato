@@ -58,6 +58,7 @@
     lettuce: f('Μαρούλι ή σαλατικά', 'lax', 15, 1.4, 1.5, 0.2, 1.3, 0, '', [50, 'φλιτζ.']),
     carrot: f('Καρότα', 'lax', 41, 0.9, 7, 0.2, 2.8, 0, '', [70, 'καρότο']),
     spinach: f('Σπανάκι', 'lax', 23, 2.9, 1.4, 0.4, 2.2, 0, '', [30, 'φλιτζ. ωμό']),
+    peas: f('Αρακάς κατεψυγμένος', 'lax', 77, 5.2, 13.6, 0.4, 4.5, 0.1, 'κατεψυγμένο', [150, 'φλιτζ.']),
     onion: f('Κρεμμύδια', 'lax', 40, 1.1, 7.6, 0.1, 1.7, 0, '', [100, 'κρεμμύδι']),
     greens: f('Χόρτα (βλίτα, ραδίκια, σέσκουλα)', 'lax', 35, 2.5, 4, 0.5, 3.5, 0.1, '', [100, 'φλιτζ. βραστά']),
     // Έτοιμα από σούπερ μάρκετ / κρεοπωλείο (ενδεικτικές τιμές, διορθώνονται με την ετικέτα)
@@ -110,6 +111,7 @@
     // ΜΕΣΗΜΕΡΙΑΝΑ (~550-630)
     m('l_chicken_rice', 'l', 'Κοτόπουλο μαριναρισμένο στο air fryer με ρύζι & σαλάτα', [['chicken', 150], ['oil', 9], ['lemon', 15], ['rice', 50], ['yog', 50], ...salad], { recipe: 'r_chicken_rice' }),
     m('l_lentils', 'l', 'Φακές σούπα με καρότο, ψωμί & φέτα light', [['lentils', 80], ['carrot', 70], ['onion', 50], ['tomcan', 100], ['oil', 9], ['bread', 30], ['feta', 20]], { recipe: 'r_lentils', batch: true }),
+    m('l_arakas', 'l', 'Αρακάς λαδερός με πατάτα & καρότο, φέτα light & ψωμί', [['peas', 220], ['potato', 120], ['carrot', 70], ['onion', 50], ['tomcan', 100], ['oil', 9], ['feta', 40], ['bread', 30]], { recipe: 'r_arakas', batch: true }),
     m('l_salmon_pot', 'l', 'Σολομός φούρνου με λεμόνι, baby πατάτες & σαλάτα', [['salmon', 150], ['potato', 150], ['oil', 9], ['lemon', 15], ['lettuce', 50], ['tomato', 120], ['carrot', 50]], { recipe: 'r_salmon_pot' }),
     m('l_bream_greens', 'l', 'Τσιπούρα σχάρας με χόρτα & βραστές πατάτες, λαδολέμονο', [['bream', 180], ['greens', 200], ['potato', 200], ['oil', 9], ['lemon', 15]], { recipe: 'r_bream_grill' }),
     m('l_bream_veg', 'l', 'Τσιπούρα στο φούρνο με πατάτα, καρότο & ντομάτα', [['bream', 180], ['potato', 200], ['carrot', 70], ['tomato', 100], ['onion', 50], ['oil', 9], ['lemon', 15]], { recipe: 'r_bream_oven' }),
@@ -158,7 +160,7 @@
     ['pr_smoothie', 'sn_yog_honey', 'l_spanakorizo', 'sn_ricecakes', 'd_wrap', ''],
     ['pr_avocado', 'sn_yog_honey', 'o_souvlaki', 'sn_apple_cashew', 'd_chicken_salad', 'Σουβλάκι Σαββάτου.'],
     ['pr_smoothie', 'sn_egg_carrot', 'l_bream_greens', 'sn_oatbar', 'd_pizza', 'Κυριακή: ψήσε μπάρες βρώμης και μάφιν για την εβδομάδα.'],
-    ['pr_muffins', 'sn_yog_honey', 'l_lentils', 'sn_oatbar', 'd_chicken_salad', ''],
+    ['pr_muffins', 'sn_yog_honey', 'l_arakas', 'sn_oatbar', 'd_chicken_salad', ''],
     ['pr_turkey_toast', 'sn_light', 'l_curry', 'sn_yog_honey', 'o_pitogyro', 'Πιτόγυρο απόψε: κοτόπουλο, χωρίς πατάτες μέσα.'],
     ['pr_granola', 'sn_oatbar', 'l_fishcakes', 'sn_pear_cheese', 'd_chburger', ''],
     // Εβδομάδα 3
