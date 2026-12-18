@@ -176,6 +176,8 @@ label.f{display:grid;gap:5px;font-size:13px;color:var(--mute);font-weight:600}
 .list{margin:0;padding-left:20px}.list li{margin:5px 0}
 .ok-l li::marker{color:var(--teal)}.no-l li::marker{color:var(--coral)}.mid-l li::marker{color:var(--yel)}
 .lbl{display:flex;gap:6px;align-items:center;font-weight:700;margin-top:10px}
+.lgf{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));align-items:end}.lgf .lgh{grid-column:1/-1;margin:8px 0 -4px;font-size:13px;font-weight:700;color:var(--sky)}.lgf .lgn{grid-column:1/-1;margin:0}
+.wkg{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr))}@media(max-width:600px){.wkg{grid-template-columns:1fr 1fr;gap:8px}.wkt{padding:10px 11px}.wkt b{font-size:20px}}.wkt{padding:12px 14px;border:1px solid var(--st);border-radius:var(--r);background:var(--g1)}.wkt .l{font-size:13px;color:var(--mute);font-weight:600}.wkt b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;margin:2px 0 1px}.wkt .dl{font-size:13px;font-weight:700}.dl.good{color:var(--teal)}.dl.bad{color:var(--coral)}.dl.eq{color:var(--mute)}.wkt .wx{font-size:12px;color:var(--mute);margin-top:3px;line-height:1.35}.wsum{margin:4px 0 14px}.wsum li{margin:4px 0}
 .stat b{display:block;font-size:clamp(24px,3.2vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
 .stat span{color:var(--mute);font-size:13px}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr));gap:10px}
@@ -320,16 +322,25 @@ footer{color:var(--mute);font-size:13px;margin-top:40px;padding-top:16px;border-
       <div class="grid g2">
         <div class="glass pad">
           <h3>Νέα μέτρηση</h3>
-          <form id="logForm" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));align-items:end">
+          <form id="logForm" class="grid lgf">
             <label class="f">Ημερομηνία<input type="date" id="lgDate" required></label>
-            <label class="f">Βάρος (κιλά)<input type="number" id="lgW" step="0.05" min="40" max="250" inputmode="decimal" placeholder="97,75"></label>
-            <label class="f">Μέση (εκ.)<input type="number" id="lgWaist" step="0.5" min="50" max="200" inputmode="decimal" placeholder="114,5"></label>
+            <label class="f">Βάρος (κιλά)<input type="number" id="lgW" step="0.05" min="40" max="250" inputmode="decimal"></label>
+            <label class="f">Μέση (εκ.)<input type="number" id="lgWaist" step="0.5" min="50" max="200" inputmode="decimal"></label>
+            <p class="lgh">Ζυγαριά λιπομέτρησης: ό,τι δείχνει</p>
+            <label class="f">Λίπος (%)<input type="number" id="lgFat" step="0.1" min="3" max="70" inputmode="decimal"></label>
+            <label class="f">Μυϊκή μάζα (κιλά)<input type="number" id="lgMus" step="0.05" min="10" max="120" inputmode="decimal"></label>
+            <label class="f">Νερό (%)<input type="number" id="lgWat" step="0.1" min="20" max="80" inputmode="decimal"></label>
+            <label class="f">Σπλαχνικό λίπος<input type="number" id="lgVis" step="0.5" min="1" max="60" inputmode="decimal"></label>
+            <p class="lgh">Κάθε 2 εβδομάδες</p>
+            <label class="f">Γλουτοί (εκ.)<input type="number" id="lgHip" step="0.5" min="60" max="200" inputmode="decimal"></label>
             <button class="btn pri" type="submit">Αποθήκευση</button>
+            <p class="small mute lgn">Συμπλήρωσε μόνο όσα μέτρησες. Αν ξαναπεράσεις στην ίδια ημερομηνία, τα νέα προστίθενται στα προηγούμενα.</p>
           </form>
           <div class="grid" id="stats" style="margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))"></div>
         </div>
         <div class="glass pad"><h3>Βάρος στον χρόνο</h3><svg id="chart" role="img" aria-label="Γράφημα βάρους"></svg><div id="logList" class="small"></div></div>
       </div>
+      <div class="glass pad" id="weekBox" style="margin-top:14px"></div>
       <div class="glass pad" style="margin-top:14px"><h3>Επιβραβεύσεις</h3><div class="badges" id="badges"></div></div>
       <div class="grid g2" style="margin-top:14px"><div class="glass pad" id="trackBox"></div><div class="glass pad" id="bloodBox"></div></div>
     </section>

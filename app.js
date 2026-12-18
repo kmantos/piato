@@ -407,6 +407,87 @@ function badgeRaw() {
     ['ruler', 'Μέση −3 εκ.', 'Φεύγει το κοιλιακό', C.profile.waist - wLast >= 3]
   ];
 }
+// ---------- εβδομαδιαία στατιστικά (ανά προφίλ)
+const isF = () => C.profile.sex === 'Γυναίκα';
+const ddm = s => s.split('-').reverse().slice(0, 2).join('/');
+const dayN = s => Math.round(new Date(s + 'T00:00').getTime() / 864e5);
+const r1 = x => Math.round(x * 10 + 1e-9 * Math.sign(x)) / 10;
+const nfr = (x, a, b) => Number(x).toLocaleString('el-GR', { minimumFractionDigits: a, maximumFractionDigits: b });
+const series = k => S.log.filter(x => x[k] > 0).sort((a, b) => a.d.localeCompare(b.d));
+const BASEV = () => ({ w: C.profile.w, waist: C.profile.waist });
+function valAt(k, d) { const s = series(k).filter(x => x.d <= d); return s.length ? s[s.length - 1][k] : (BASEV()[k] ?? null); }
+const bmiOf = w => w / Math.pow(C.profile.h / 100, 2);
+function tapeFat(d) { // % λίπους από μεζούρα: Relative Fat Mass (μέση & ύψος), ελεγμένος σε σύγκριση με DEXA
+  const wa = valAt('waist', d); return wa ? { v: (isF() ? 76 : 64) - 20 * C.profile.h / wa, how: 'τύπος RFM (μέση & ύψος)' } : null;
+}
+function fatCat(v) { const t = isF() ? [21, 25, 32] : [14, 18, 25]; return v < t[0] ? 'αθλητικό' : v < t[1] ? 'καλό' : v < t[2] ? 'μέτριο' : 'ψηλό (στόχος κάτω από ' + t[2] + '%)'; }
+function bmiCat(v) { return v < 18.5 ? 'λιποβαρές' : v < 25 ? 'φυσιολογικό' : v < 30 ? 'υπέρβαρο' : v < 35 ? 'παχυσαρκία Ι' : v < 40 ? 'παχυσαρκία ΙΙ' : 'παχυσαρκία ΙΙΙ'; }
+function pairBy(prim, fn, base) { // τελευταία μέτρηση και η μέτρηση ≈ 1 εβδομάδα πριν (τουλάχιστον 5 μέρες)
+  const s = series(prim);
+  if (!s.length) return base == null ? null : { v: base, p: null, d: null, pd: null };
+  const L = s[s.length - 1], P = [...s].reverse().find(x => dayN(L.d) - dayN(x.d) >= 5);
+  const v = fn(L.d); if (v == null) return null;
+  let p = P ? fn(P.d) : null, pd = P ? P.d : null;
+  if (p == null && base != null && dayN(L.d) - dayN(iso(start)) >= 0) { p = base; pd = iso(start); }
+  return { v, p, d: L.d, pd };
+}
+function weekMetrics() {
+  const P0 = BASEV(), h = C.profile.h, F = isF(), G = C.profile.waistGoal;
+  const fatKg = d => { const f = valAt('fat', d), w = valAt('w', d); return f && w ? w * f / 100 : null; };
+  return [
+    ['Βάρος', 'w', d => valAt('w', d), P0.w, 2, ' κ.', -1, v => { const t = r1(v - P0.w); return Math.abs(t) < 0.05 ? 'αρχή: ' + nfr(P0.w, 1, 2) + ' κ.' : 'από την αρχή: ' + (t < 0 ? '−' : '+') + nf(Math.abs(t), 1) + ' κ. (' + nf(Math.abs(t) / P0.w * 100, 1) + '%)'; }],
+    ['ΔΜΣ (BMI)', 'w', d => bmiOf(valAt('w', d)), bmiOf(P0.w), 1, '', -1, v => bmiCat(v) + (v >= 25 ? ' · φυσιολογικό κάτω από 25 (≈ ' + nf(24.9 * Math.pow(h / 100, 2), 0) + ' κ.)' : '')],
+    ['Λίπος (ζυγαριά)', 'fat', d => valAt('fat', d), null, 1, '%', -1, v => fatCat(v)],
+    ['Κιλά λίπους', 'fat', fatKg, null, 1, ' κ.', -1, () => 'βάρος × % λίπους'],
+    ['Άλιπη μάζα', 'fat', d => { const k = fatKg(d); return k == null ? null : valAt('w', d) - k; }, null, 1, ' κ.', 1, () => 'μύες, νερό, όργανα, οστά: θέλουμε να μένει σταθερή'],
+    ['Μυϊκή μάζα (ζυγαριά)', 'mus', d => valAt('mus', d), null, 1, ' κ.', 1, () => 'στόχος: να μη μειώνεται'],
+    ['Νερό σώματος', 'wat', d => valAt('wat', d), null, 1, '%', 0, () => 'φυσιολογικό ' + (F ? '45-60%' : '50-65%') + ' · ανεβαίνει όσο φεύγει λίπος'],
+    ['Σπλαχνικό λίπος', 'vis', d => valAt('vis', d), null, 1, '', -1, v => v < 10 ? 'φυσιολογικό (1-9)' : v < 15 ? 'υψηλό (10-14) · στόχος κάτω από 10' : 'πολύ υψηλό (15+) · στόχος κάτω από 10'],
+    ['Μέση', 'waist', d => valAt('waist', d), P0.waist, 1, ' εκ.', -1, v => v < G ? 'κάτω από τον στόχο των ' + G + ' εκ.!' : 'άλλα ' + nf(v - G, 1) + ' εκ. ως τον στόχο (κάτω από ' + G + ')'],
+    ['Μέση / ύψος', 'waist', d => valAt('waist', d) / h, P0.waist / h, 2, '', -1, v => v < 0.5 ? 'πολύ καλό (κάτω από 0,50)' : 'στόχος κάτω από 0,50 (μέση ' + nf(h / 2, 1) + ' εκ.)'],
+    ['Μέση / γλουτοί', 'hip', d => { const hi = valAt('hip', d), wa = valAt('waist', d); return hi && wa ? wa / hi : null; }, null, 2, '', -1, v => (v < (F ? 0.85 : 0.9) ? 'καλό' : 'ψηλό') + ' · όριο ' + (F ? '0,85' : '0,90') + ' για ' + (F ? 'γυναίκες' : 'άνδρες')],
+    ['Λίπος (μεζούρα)', 'waist', d => { const t = tapeFat(d); return t && t.v; }, (() => { const t = tapeFat('0000-00-00'); return t && t.v; })(), 1, '%', -1, v => tapeFat(series('waist').slice(-1)[0]?.d || '0000-00-00').how]
+  ];
+}
+function deltaTxt(v, p, dec, unit, dir, tol = 0) {
+  if (p == null) return '<span class="dl eq">πρώτη μέτρηση</span>';
+  const q = Math.pow(10, dec), d = Math.round((v - p) * q + 1e-9 * Math.sign(v - p)) / q, eps = 0.5 / q;
+  if (Math.abs(d) < eps) return '<span class="dl eq">= ίδιο</span>';
+  const cls = dir === 0 || Math.abs(d) <= tol ? 'eq' : (d * dir > 0 ? 'good' : 'bad');
+  return `<span class="dl ${cls}">${d < 0 ? '▼ −' : '▲ +'}${nf(Math.abs(d), dec)}${unit}</span>`;
+}
+function renderWeek() {
+  const ms = weekMetrics().map(([l, prim, fn, base, dec, unit, dir, ex]) => ({ l, r: pairBy(prim, fn, base), dec, unit, dir, ex })).filter(m => m.r && m.r.v != null && isFinite(m.r.v));
+  const wS = series('w'), lastW = wS.length ? wS[wS.length - 1] : null, w0 = C.profile.w;
+  const sum = [];
+  if (lastW) {
+    const lost = w0 - lastW.w, wk = (dayN(lastW.d) - dayN(iso(start))) / 7;
+    if (wk >= 1) {
+      const rate = lost / wk;
+      sum.push(`Μέσος ρυθμός από την αρχή: <b>${rate >= 0 ? '−' : '+'}${nf(Math.abs(rate), 2)} κ./εβδομάδα</b> (καλός ρυθμός: 0,5-1 κ.).`);
+      for (const [pct, lbl] of [[0.05, '−5%'], [0.1, '−10%']]) {
+        const gw = w0 * (1 - pct); if (lastW.w <= gw) { sum.push(`Ο στόχος ${lbl} (${nf(gw, 1)} κ.) <b>επιτεύχθηκε!</b>`); continue; }
+        if (rate > 0.05) { const dt = new Date(new Date(lastW.d + 'T00:00').getTime() + (lastW.w - gw) / rate * 7 * 864e5); sum.push(`Με αυτόν τον ρυθμό, στόχος ${lbl} (${nf(gw, 1)} κ.) γύρω στις <b>${dt.getDate()}/${dt.getMonth() + 1}/${dt.getFullYear()}</b>.`); break; }
+      }
+    }
+  }
+  const fS = series('fat');
+  if (fS.length >= 2) {
+    const a = fS[0], b = fS[fS.length - 1], wa = valAt('w', a.d), wb = valAt('w', b.d);
+    if (wa && wb) {
+      const dW = r1(wb - wa), dF = r1(wb * b.fat / 100 - wa * a.fat / 100), dL = r1(dW - dF);
+      if (dW < -0.2) { const pf = Math.round(Math.max(0, dF / dW) * 100); sum.push(`Από ${ddm(a.d)} ως ${ddm(b.d)}: <b>−${nf(-dW, 1)} κ.</b>, από τα οποία <b>${dF <= 0 ? '−' : '+'}${nf(Math.abs(dF), 1)} κ. λίπος</b> και ${dL <= 0 ? '−' : '+'}${nf(Math.abs(dL), 1)} κ. άλιπη μάζα (${pf >= 100 ? 'όλη η απώλεια ήταν λίπος, τέλεια' : pf + '% της απώλειας ήταν λίπος · στόχος πάνω από 75%'}).`); }
+      else sum.push(`Από ${ddm(a.d)} ως ${ddm(b.d)}: λίπος ${dF <= 0 ? '−' : '+'}${nf(Math.abs(dF), 1)} κ., άλιπη μάζα ${dL <= 0 ? '−' : '+'}${nf(Math.abs(dL), 1)} κ.`);
+    }
+  }
+  const any = ms.some(m => m.r.d), ref = ms.find(m => m.r.d && m.r.pd);
+  const head = !any ? 'Αρχικές τιμές με βάση το βάρος και τη μέση της έναρξης. Πέρασε την πρώτη μέτρηση την Πέμπτη για να δεις τις αλλαγές.'
+    : ref ? `Τελευταία μέτρηση ${ddm(ref.r.d)}, σύγκριση με ${ddm(ref.r.pd)}${ref.r.pd === iso(start) ? ' (έναρξη)' : ''}.` : 'Η σύγκριση εμφανίζεται από τη δεύτερη εβδομάδα.';
+  $('weekBox').innerHTML = `<h3 class="row">${ic('chart', 'color:var(--sky)')}Αυτή την εβδομάδα</h3><p class="small mute" style="margin-top:-4px">${head}</p>`
+    + (sum.length ? `<ul class="list wsum small">${sum.map(s => `<li>${s}</li>`).join('')}</ul>` : '')
+    + `<div class="wkg">${ms.map(m => `<div class="wkt"><div class="l">${m.l}</div><b>${nfr(m.r.v, m.dec === 2 && m.unit === ' κ.' ? 1 : m.dec, m.dec)}${m.unit}</b>${m.r.d ? deltaTxt(m.r.v, m.r.p, m.unit === ' κ.' && m.dec === 2 ? 1 : m.dec, m.unit, m.dir, m.dir > 0 && m.unit === ' κ.' ? 0.3 : 0) + (ref && m.r.pd && (m.r.d !== ref.r.d || m.r.pd !== ref.r.pd) ? ` <span class="wx" style="display:inline">(${ddm(m.r.pd)} → ${ddm(m.r.d)})</span>` : '') : '<span class="dl eq">έναρξη</span>'}<div class="wx">${m.ex(m.r.v)}</div></div>`).join('')}</div>`
+    + `<p class="small mute" style="margin:12px 0 0">Οι ζυγαριές λιπομέτρησης και οι τύποι με μεζούρα είναι εκτιμήσεις: η απόλυτη τιμή μπορεί να απέχει μερικές μονάδες, η τάση όμως είναι αξιόπιστη. Κοίτα τη διαδρομή 3-4 εβδομάδων, όχι μία μέτρηση.</p>`;
+}
 function renderProgress() {
   const log = [...S.log].sort((a, b) => a.d.localeCompare(b.d));
   const ws = log.filter(x => x.w), last = ws.length ? ws[ws.length - 1].w : C.profile.w;
@@ -415,9 +496,10 @@ function renderProgress() {
   const allChk = Object.values(S.chk).filter(Boolean).length, possible = TODAY * 5;
   $('stats').innerHTML = [[nf(last, 2) + ' κ.', 'τελευταίο βάρος'], [(Math.abs(lostKg) < 0.05 ? '' : lostKg > 0 ? '−' : '+') + nf(Math.abs(lostKg), 1) + ' κ.', 'από ' + nf(C.profile.w, 2)], [nf(Math.min(100, Math.max(0, lostKg / goal5 * 100))) + '%', 'του στόχου −5%'], [nf(last / (C.profile.h / 100) ** 2, 1), 'ΔΜΣ'], [nf(lastWaist, 1) + ' εκ.', 'μέση (στόχος < ' + C.profile.waistGoal + ')'], [streak() + '', 'μέρες σερί']]
     .map(([a, b]) => `<div class="stat"><b>${a}</b><span>${b}</span></div>`).join('') + `<div class="stat" style="grid-column:1/-1"><div class="row small"><span class="mute">Γεύματα ✓ σε αυτόν τον κύκλο</span><span class="sp"></span><b style="font-size:14px">${allChk}/${possible}</b></div><div class="prog" style="margin-top:6px"><i style="width:${possible ? Math.min(100, allChk / possible * 100) : 0}%"></i></div></div>`;
-  $('logList').innerHTML = log.length ? '<ul class="list" style="margin-top:10px">' + log.slice().reverse().map(x => `<li>${esc(x.d.split('-').reverse().join('/'))}: ${x.w ? nf(x.w, 2) + ' κ.' : ''}${x.w && x.waist ? ' · ' : ''}${x.waist ? 'μέση ' + nf(x.waist, 1) + ' εκ.' : ''} <button class="btn" style="min-height:32px;padding:2px 8px" data-del="${esc(x.id)}" aria-label="Διαγραφή μέτρησης">${ic('x', 'width:14px;height:14px')}</button></li>`).join('') + '</ul>' : '<p class="mute">Αφετηρία: ' + nf(C.profile.w, 2) + ' κιλά, μέση ' + nf(C.profile.waist, 1) + ' εκ. (' + C.profile.start + '). Μέτρηση κάθε Πέμπτη πρωί.</p>';
+  $('logList').innerHTML = log.length ? '<ul class="list" style="margin-top:10px">' + log.slice().reverse().map(x => `<li>${esc(x.d.split('-').reverse().join('/'))}: ${[x.w && nfr(x.w, 1, 2) + ' κ.', x.waist && 'μέση ' + nf(x.waist, 1), x.fat && 'λίπος ' + nf(x.fat, 1) + '%', x.mus && 'μύες ' + nfr(x.mus, 1, 2) + ' κ.', x.wat && 'νερό ' + nf(x.wat, 1) + '%', x.vis && 'σπλαχν. ' + nfr(x.vis, 0, 1), x.hip && 'γλουτοί ' + nf(x.hip, 1)].filter(Boolean).join(' · ')} <button class="btn" style="min-height:32px;padding:2px 8px" data-del="${esc(x.id)}" aria-label="Διαγραφή μέτρησης">${ic('x', 'width:14px;height:14px')}</button></li>`).join('') + '</ul>' : '<p class="mute">Αφετηρία: ' + nf(C.profile.w, 2) + ' κιλά, μέση ' + nf(C.profile.waist, 1) + ' εκ. (' + C.profile.start + '). Μέτρηση κάθε Πέμπτη πρωί.</p>';
   $('badges').innerHTML = badgeList().map(([i, t, s, on]) => `<div class="badge ${on ? 'on' : ''}"><span class="bi">${ic(i)}</span><b>${t}</b><span class="small mute">${s}</span></div>`).join('');
-  drawChart();
+  drawChart(); renderWeek();
+  $('lgW').placeholder = nf(C.profile.w, 2).replace(/0$/, ''); $('lgWaist').placeholder = nf(C.profile.waist, 1);
   $('trackBox').innerHTML = `<h3 class="row">${ic('target', 'color:var(--sky)')}Πότε & πώς μετράς</h3>` + C.track.map(([a, b]) => `<p><b>${esc(a)}.</b> ${esc(b)}</p>`).join('');
   const bl = C.blood;
   $('bloodBox').innerHTML = `<h3 class="row">${ic('flask', 'color:var(--sky)')}Επόμενες εξετάσεις αίματος</h3><p><b style="color:var(--yel)">Πότε:</b> ${esc(bl.when)}</p><b>Επανάληψη</b><ul class="list">${bl.repeat.map(x => `<li>${esc(x)}</li>`).join('')}</ul><b>Πρόσθεσε (δεν τις είχες)</b><ul class="list">${bl.add.map(([a, b]) => `<li><b>${esc(a)}</b>: ${esc(b)}</li>`).join('')}</ul><b>Με παραπομπή γιατρού</b><ul class="list">${bl.doc.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
@@ -527,12 +609,12 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { $('modal').classLis
 $('lgDate').value = iso(new Date());
 $('logForm').addEventListener('submit', e => {
   e.preventDefault();
-  const d = $('lgDate').value, w = parseFloat($('lgW').value), wa = parseFloat($('lgWaist').value);
-  if (!d || (!(w > 0) && !(wa > 0))) return;
-  const before = badgeList().filter(b => b[3]).length;
-  S.log = S.log.filter(x => x.d !== d);
-  S.log.push({ id: d + '-' + Date.now().toString(36), d, w: w > 0 ? w : null, waist: wa > 0 ? wa : null, t: Date.now() });
-  save(); $('lgW').value = ''; $('lgWaist').value = ''; renderProgress();
+  const F = { w: 'lgW', waist: 'lgWaist', fat: 'lgFat', mus: 'lgMus', wat: 'lgWat', vis: 'lgVis', hip: 'lgHip' }, d = $('lgDate').value, got = {};
+  for (const [k, id] of Object.entries(F)) { const v = parseFloat($(id).value); if (v > 0) got[k] = v; }
+  if (!d || !Object.keys(got).length) return;
+  const before = badgeList().filter(b => b[3]).length, ex = S.log.find(x => x.d === d);
+  if (ex) Object.assign(ex, got, { t: Date.now() }); else S.log.push({ id: d + '-' + Date.now().toString(36), d, w: null, waist: null, ...got, t: Date.now() });
+  save(); for (const id of Object.values(F)) $(id).value = ''; renderProgress();
   const nb = badgeList().filter(b => b[3]); if (nb.length > before) { confetti(); toast('medal', 'Νέα επιβράβευση: ' + nb[nb.length - 1][1]); } else toast('check', 'Η μέτρηση αποθηκεύτηκε.');
 });
 show();
