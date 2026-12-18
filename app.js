@@ -133,11 +133,12 @@ if (ST.cyc !== CYC) { for (const k in ST.p) ST.p[k].chk = {}; ST.shop = {}; ST.c
 // ---------- υπολογισμοί
 function tot(ing) { const t = { k: 0, p: 0, c: 0, f: 0, fib: 0, sf: 0 }; for (const [id, g] of ing) { const x = F[id], r = x.per ? g : g / 100; for (const k in t) t[k] += x[k] * r; } return t; }
 const pmap = (id, pk = PK) => PROF[pk].map[id] || id; // το γεύμα που τρώει αυτό το προφίλ στη θέση του αρχικού
+const orig = (n, i, pk = PK) => (PROF[pk].dayMap || {})[n + '-' + SLOTS[i][0]] || pmap(P[n - 1][i], pk); // αρχικό γεύμα της μέρας για το προφίλ
 const ingP = (id, pk = PK) => scaleIng(MB[id].ing, PROF[pk].scale); // ποσότητες του προφίλ
 let mealT = {};
 const calcT = () => { mealT = Object.fromEntries(M.map(m => [m.id, tot(ingP(m.id))])); };
 calcT();
-const dayMeals = (n, pk = PK) => { const d = P[n - 1], sw = ST.p[pk].sw; return SLOTS.map(([s], i) => { const o = sw[n + '-' + s]; return o && MB[o] ? o : pmap(d[i], pk); }); };
+const dayMeals = (n, pk = PK) => { const d = P[n - 1], sw = ST.p[pk].sw; return SLOTS.map(([s], i) => { const o = sw[n + '-' + s]; return o && MB[o] ? o : orig(n, i, pk); }); };
 function dayT(n, onlyDone) { const t = { k: 0, p: 0, c: 0, f: 0, fib: 0, sf: 0 }; dayMeals(n).forEach((id, i) => { if (onlyDone && !S.chk[n + '-' + SLOTS[i][0]]) return; for (const k in t) t[k] += mealT[id][k]; }); return t; }
 const doneCount = n => SLOTS.filter(([s]) => S.chk[n + '-' + s]).length;
 function streak() { let s = 0, n = TODAY; if (rawDay < 1) return 0; if (doneCount(n) < 4) n--; while (n >= 1 && doneCount(n) >= 4) { s++; n--; } return s; }
@@ -590,7 +591,7 @@ document.addEventListener('click', e => {
     if (!box.hidden) { box.hidden = true; b.setAttribute('aria-expanded', 'false'); return; }
     const curId = dayMeals(n)[idx], ck = mealT[curId].k, base = BASE[SLOTS[idx][0]];
     const opts = M.filter(m => m.id !== curId && (m.slot === base || ((base === 'l' || base === 'd') && m.slot === 'x' && !['o_xmas', 'o_nye'].includes(m.id)))).sort((a, c) => Math.abs(mealT[a.id].k - ck) - Math.abs(mealT[c.id].k - ck)).slice(0, 8);
-    box.innerHTML = (S.sw[key] ? `<button data-pick="${key}" data-to=""><span>Επαναφορά στο αρχικό: ${esc(MB[pmap(P[n - 1][idx])].n)}</span>${ic('swap', 'width:16px;height:16px')}</button>` : '') + opts.map(m => { const d = mealT[m.id].k - ck; return `<button data-pick="${key}" data-to="${m.id}"><span>${esc(m.n)}</span><span class="mute small" style="white-space:nowrap">${nf(mealT[m.id].k)} kcal (${d >= 0 ? '+' : '−'}${nf(Math.abs(d))})</span></button>`; }).join('');
+    box.innerHTML = (S.sw[key] ? `<button data-pick="${key}" data-to=""><span>Επαναφορά στο αρχικό: ${esc(MB[orig(n, idx)].n)}</span>${ic('swap', 'width:16px;height:16px')}</button>` : '') + opts.map(m => { const d = mealT[m.id].k - ck; return `<button data-pick="${key}" data-to="${m.id}"><span>${esc(m.n)}</span><span class="mute small" style="white-space:nowrap">${nf(mealT[m.id].k)} kcal (${d >= 0 ? '+' : '−'}${nf(Math.abs(d))})</span></button>`; }).join('');
     box.hidden = false; b.setAttribute('aria-expanded', 'true');
   }
   else if (b.dataset.pick) { const key = b.dataset.pick; if (b.dataset.to) S.sw[key] = b.dataset.to; else delete S.sw[key]; save(); rerender(); toast('swap', 'Το γεύμα άλλαξε. Η λίστα ψωνιών ενημερώθηκε.'); }

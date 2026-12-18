@@ -87,7 +87,9 @@
   const m = (id, slot, n, ing, x = {}) => ({ id, slot, n, ing, ...x });
   const M = [
     // ΠΡΩΙΝΑ (~380-450)
-    m('pr_turkey_toast', 'b', 'Τοστ με γαλοπούλα καπνιστή, τυρί light & ντομάτα, 2 ακτινίδια', [['toast', 50], ['chslice', 75], ['cheese', 20], ['tomato', 120], ['kiwi', 150]], { time: 5, tip: 'Το αλμυρό πρωινό σου, στη θέση του τοστ με μπέικον: ίδια γεύση, 1/3 των κορεσμένων.' }),
+    m('pr_turkey_toast', 'b', 'Τοστ με γαλοπούλα καπνιστή, τυρί light & ντομάτα, ακτινίδιο & μανταρίνι', [['toast', 50], ['chslice', 75], ['cheese', 20], ['tomato', 120], ['kiwi', 75], ['mand', 80]], { time: 5, tip: 'Το αλμυρό πρωινό σου, στη θέση του τοστ με μπέικον: ίδια γεύση, 1/3 των κορεσμένων.' }),
+    m('pr_tt_apple', 'b', 'Τοστ με γαλοπούλα καπνιστή, τυρί light & ντομάτα, μήλο', [['toast', 50], ['chslice', 75], ['cheese', 20], ['tomato', 120], ['apple', 175]], { time: 5 }),
+    m('pr_tt_mand', 'b', 'Τοστ με γαλοπούλα καπνιστή, τυρί light & ντομάτα, 2 μανταρίνια', [['toast', 50], ['chslice', 75], ['cheese', 20], ['tomato', 120], ['mand', 175]], { time: 5 }),
     m('pr_eggs', 'b', 'Ομελέτα (1 αυγό + 2 ασπράδια) με σπανάκι, φέτα light & ψωμί, ακτινίδιο', [['egg', 50], ['ewhite', 66], ['spinach', 60], ['feta', 30], ['oil', 4.5], ['bread', 40], ['tomato', 120], ['kiwi', 75]], { time: 10, recipe: 'r_omelet' }),
     m('pr_pancakes', 'b', 'Πανκέικ βρώμης-μπανάνας με γιαούρτι & μέλι', [['oats', 40], ['egg', 50], ['ewhite', 33], ['banana', 60], ['milk', 60], ['honey', 7], ['yog', 80]], { time: 15, recipe: 'r_pancakes' }),
     m('pr_granola', 'b', 'Γιαούρτι 0% με granola, φρούτα & chia', [['yog', 200], ['granola', 30], ['berries', 100], ['chia', 10]], { time: 2 }),
@@ -186,7 +188,8 @@
   // scale: συντελεστής ποσότητας ανά ομάδα τροφίμων (ισχύει μόνο για τα αρχικά γεύματα του προγράμματος).
   const PROF = {
     k: { name: 'Κωνσταντίνος', voc: 'Κωνσταντίνε', map: {}, scale: null },
-    m: { name: 'Μανταλένα', voc: 'Μανταλένα', map: { pr_avocado: 'pr_avo_toast', sn_egg_carrot: 'sn_rc_cheese', l_spanakorizo: 'l_greens' },
+    m: { name: 'Μανταλένα', voc: 'Μανταλένα', map: { pr_avocado: 'pr_avo_toast', sn_egg_carrot: 'sn_rc_cheese', l_spanakorizo: 'l_greens', pr_turkey_toast: 'pr_tt_apple' },
+      dayMap: { '13-b': 'pr_tt_mand', '27-b': 'pr_tt_mand' }, // εναλλάξ μήλο / μανταρίνια
       scale: { starch: 0.62, fruit: 0.9, prot: 0.82, fat: 0.85, veg: 1 } }
   };
   const GRP = {
