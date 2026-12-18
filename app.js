@@ -39,6 +39,7 @@ const IP = {
   walk: '<circle cx="13" cy="4.5" r="1.5"/><path d="M10 21l2-6 2 2v4M9 11l2-3.5 3 1 2 3M11 7.5 8 13"/>',
   steth: '<path d="M6 3v5a4 4 0 0 0 8 0V3"/><path d="M10 12v3a5 5 0 0 0 10 0v-1"/><circle cx="20" cy="12" r="2"/>',
   x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
   drop: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
   fish: '<path d="M3 12c3-4 8-5 12-3l4-3v12l-4-3c-4 2-9 1-12-3z"/><circle cx="8" cy="11" r=".8"/>',
   leaf: '<path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15z"/><path d="M5 19 13 11"/>',
@@ -60,7 +61,8 @@ const WD = ['Κυρ', 'Δευ', 'Τρι', 'Τετ', 'Πεμ', 'Παρ', 'Σαβ'
 const WDL = ['Κυριακή', 'Δευτέρα', 'Τρίτη', 'Τετάρτη', 'Πέμπτη', 'Παρασκευή', 'Σάββατο'];
 const MON = ['Ιανουαρίου', 'Φεβρουαρίου', 'Μαρτίου', 'Απριλίου', 'Μαΐου', 'Ιουνίου', 'Ιουλίου', 'Αυγούστου', 'Σεπτεμβρίου', 'Οκτωβρίου', 'Νοεμβρίου', 'Δεκεμβρίου'];
 const CATS = [['kreas', 'Κρέας & ψάρι', 'fish'], ['lax', 'Λαχανικά', 'leaf'], ['fru', 'Φρούτα', 'apple'], ['gal', 'Γαλακτοκομικά & αυγά', 'drop'], ['ntou', 'Ντουλάπι & φούρνος', 'pot']];
-const NAV = [['today', 'Σήμερα', 'home'], ['plan', 'Πρόγραμμα', 'cal'], ['recipes', 'Συνταγές', 'book'], ['shop', 'Ψώνια', 'cart'], ['progress', 'Πρόοδος', 'chart'], null, ['labs', 'Εξετάσεις', 'flask'], ['calc', 'Υπολογισμοί', 'calc'], ['swaps', 'Ισοδύναμα', 'swap'], ['eatout', 'Φαγητό έξω', 'store'], ['guide', 'Οδηγίες', 'info'], ['exercise', 'Άσκηση', 'dumb']];
+const NAV = [['today', 'Σήμερα', 'home'], ['plan', 'Ημερολόγιο', 'cal'], ['shop', 'Ψώνια', 'cart'], ['progress', 'Πρόοδος', 'chart'], null, ['swaps', 'Ισοδύναμα', 'swap'], ['recipes', 'Συνταγές', 'book'], ['calc', 'Υπολογισμοί', 'calc'], null, ['exercise', 'Άσκηση', 'dumb'], ['labs', 'Εξετάσεις', 'flask']];
+const NT = NAV.indexOf(null), MORE = NAV.slice(NT + 1).filter(Boolean);
 const VIEWS = NAV.filter(Boolean).map(x => x[0]);
 
 // ---------- κατάσταση
@@ -310,15 +312,17 @@ const PACK = { chslice: [100, 'συσκ. 100 γρ.'], peas: [500, 'σακ. 500 �
 const PIECE = { chslice: 15, egg: 50, banana: 120, apple: 160, orange: 160, mand: 80, pear: 170, kiwi: 75, tomato: 120, carrot: 70, zucchini: 200, onion: 100, potato: 150, sweetpot: 200, pita: 85, bun: 70, tortilla: 60, tuna: 112, avocado: 200 };
 const PIECEN = { chslice: 'φέτες', egg: 'αυγά', banana: 'μπανάνες', apple: 'μήλα', orange: 'πορτοκάλια', mand: 'μανταρίνια', pear: 'αχλάδια', kiwi: 'ακτινίδια', tomato: 'ντομάτες', carrot: 'καρότα', zucchini: 'κολοκυθάκια', onion: 'κρεμμύδια', potato: 'πατάτες', sweetpot: 'γλυκοπατάτες', pita: 'πίτες', bun: 'ψωμάκια', tortilla: 'τορτίγιες', tuna: 'κονσέρβες', avocado: 'αβοκάντο' };
 function shopList(wi) {
-  const need = {}, prep = {};
+  const need = {}, prep = {}, days = {}, addD = (f, n) => (days[f] = days[f] || new Set()).add(n);
   for (const pk of Object.keys(PROF)) for (let n = WEEKS[wi][0]; n <= WEEKS[wi][1]; n++) for (const id of dayMeals(n, pk)) for (const [f, g] of ingP(id, pk)) { // κοινή λίστα: και τα δύο προφίλ
     const x = F[f]; if (x.cat === 'out') continue;
-    if (x.cat === 'prep') prep[f] = (prep[f] || 0) + g; else need[f] = (need[f] || 0) + g;
+    addD(f, n); if (x.cat === 'prep') prep[f] = (prep[f] || 0) + g; else need[f] = (need[f] || 0) + g;
   }
   const batches = [];
-  for (const [f, g] of Object.entries(prep)) { const b = B[f], k = Math.ceil(g / b.y); batches.push([f, k]); for (const [i, q] of b.ing) need[i] = (need[i] || 0) + q * k; }
-  return { need, batches };
+  for (const [f, g] of Object.entries(prep)) { const b = B[f], k = Math.ceil(g / b.y); batches.push([f, k]); for (const [i, q] of b.ing) { need[i] = (need[i] || 0) + q * k; for (const n of days[f]) addD(i, n); } }
+  return { need, batches, days };
 }
+const WD2 = ['Κυ', 'Δε', 'Τρ', 'Τε', 'Πε', 'Πα', 'Σα'];
+const dayPills = set => set ? `<span class="dys" aria-label="Μέρες: ${[...set].sort((a, b) => a - b).map(n => WDL[dateOf(n).getDay()]).join(', ')}">${[...set].sort((a, b) => a - b).map(n => `<span title="${WDL[dateOf(n).getDay()]} · Μέρα ${n}">${WD2[dateOf(n).getDay()]}</span>`).join('')}</span>` : '';
 function qtyTxt(f, g) {
   if (F[f].per) return g + ' ' + (PCS[f] ? PCS[f][g === 1 ? 0 : 1] : 'τεμ.');
   if (f === 'lemon') return Math.ceil(g / 40) + ' λεμόνια';
@@ -329,12 +333,12 @@ function qtyTxt(f, g) {
 }
 function renderShop() {
   $('shopWeeks').innerHTML = wkBtns(shopW, 'data-sw');
-  const { need, batches } = shopList(shopW);
+  const { need, batches, days } = shopList(shopW);
   const cols = CATS.map(([c, l, icn]) => {
     const items = Object.entries(need).filter(([f]) => F[f].cat === c).sort((a, b) => F[a[0]].n.localeCompare(F[b[0]].n, 'el'));
     if (!items.length) return '';
     const got = items.filter(([f]) => S.shop['w' + shopW + '-' + f]).length;
-    return `<div class="glass pad"><h3>${ic(icn, 'color:var(--sky)')}${l}<span class="sp"></span><span class="cnt">${got}/${items.length}</span></h3><ul>${items.map(([f, g]) => { const k = 'w' + shopW + '-' + f, on = !!S.shop[k]; return `<li class="${on ? 'got' : ''}"><label><input type="checkbox" data-shop="${k}" ${on ? 'checked' : ''}><span class="bx">${ic('check', 'width:16px;height:16px;stroke-width:3')}</span><span class="nm">${esc(F[f].n)}</span><span class="q">${qtyTxt(f, g)}</span></label></li>`; }).join('')}</ul></div>`;
+    return `<div class="glass pad"><h3>${ic(icn, 'color:var(--sky)')}${l}<span class="sp"></span><span class="cnt">${got}/${items.length}</span></h3><ul>${items.map(([f, g]) => { const k = 'w' + shopW + '-' + f, on = !!S.shop[k]; return `<li class="${on ? 'got' : ''}"><label><input type="checkbox" data-shop="${k}" ${on ? 'checked' : ''}><span class="bx">${ic('check', 'width:16px;height:16px;stroke-width:3')}</span><span class="nm">${esc(F[f].n)}${dayPills(days[f])}</span><span class="q">${qtyTxt(f, g)}</span></label></li>`; }).join('')}</ul></div>`;
   }).join('');
   const bt = `<div class="glass pad"><h3>${ic('pot', 'color:var(--sky)')}Σπιτικές παρασκευές</h3><ul class="list">${batches.map(([f, k]) => `<li>${esc(F[f].n)}: <b>${k} ${k > 1 ? 'παρτίδες' : 'παρτίδα'}</b> (${B[f].y} ${B[f].unit} η καθεμία). Τα υλικά έχουν ήδη μπει στη λίστα.</li>`).join('')}</ul>
     <p class="small mute">Πάντα στο ντουλάπι: σκόρδο, ρίγανη, πάπρικα (γλυκιά & καπνιστή), κύμινο, κανέλα, θυμάρι, δάφνη, πιπέρι, κάρυ, κουρκουμάς, τζίντζερ, μπαχάρι, μοσχοκάρυδο, άνηθος, μαϊντανός, δυόσμος, ξίδι, baking powder, λαδόκολλα, αλάτι (λίγο!).</p>
@@ -353,27 +357,10 @@ const GROUPS = [
 function renderSwaps() {
   $('swapGrid').innerHTML = GROUPS.map(([t, kt, kc, icn, ids]) => `<div class="glass pad"><h3 class="row">${ic(icn, 'color:var(--sky)')}${t}<span class="sp"></span><span class="cnt">${kt}</span></h3><div class="scroll"><table class="stack"><thead><tr><th>Τρόφιμο</th><th>Ποσότητα</th><th>Οικιακή μονάδα</th></tr></thead><tbody>${ids.map(f => { const g = Math.max(5, Math.round(kc / F[f].k * 100 / 5) * 5); const h = hh(f, g); return `<tr><td>${esc(F[f].n)}</td><td class="n" style="white-space:nowrap">${h.q} ${F[f].st === 'ωμό' ? '<span class="tag">ωμό</span>' : ''}</td><td class="small mute">${esc(h.h)}</td></tr>`; }).join('')}</tbody></table></div></div>`).join('') +
   `<div class="glass pad"><h3 class="row">${ic('leaf', 'color:var(--teal)')}Ελεύθερα λαχανικά</h3><p>Μαρούλι, ντομάτα, καρότο, σπανάκι, χόρτα, κρεμμύδι. Γέμιζε μισό πιάτο. Μετράς μόνο το λάδι.</p>
-  <h3 class="row" style="margin-top:16px">${ic('swap', 'color:var(--sky)')}Αλλαγή ολόκληρου γεύματος</h3><p class="small">Πρωινά ≈ 340-410 kcal, σνακ ≈ 85-200, μεσημεριανά ≈ 520-590, βραδινά ≈ 390-490. Στο «Πρόγραμμα» πάτα <b>Αλλαγή</b> σε όποιο γεύμα. Σου προτείνει τα πιο κοντινά σε θερμίδες και η λίστα ψωνιών ενημερώνεται αυτόματα.</p></div>`;
+  <h3 class="row" style="margin-top:16px">${ic('swap', 'color:var(--sky)')}Αλλαγή ολόκληρου γεύματος</h3><p class="small">Πρωινά ≈ 340-410 kcal, σνακ ≈ 85-200, μεσημεριανά ≈ 520-590, βραδινά ≈ 390-490. Στο «Ημερολόγιο» πάτα <b>Αλλαγή</b> σε όποιο γεύμα. Σου προτείνει τα πιο κοντινά σε θερμίδες και η λίστα ψωνιών ενημερώνεται αυτόματα.</p></div>`;
 }
 
-// ---------- ΕΞΩ
-function renderEatout() {
-  $('eoRules').innerHTML = `<h3 class="row">${ic('target', 'color:var(--sky)')}Κανόνες</h3><ul class="list ok-l">` + C.eatoutRules.map(r => `<li>${esc(r)}</li>`).join('') + '</ul>';
-  $('eoGrid').innerHTML = C.eatout.map(e => `<div class="glass pad"><h3 class="row">${ic('store', 'color:var(--coral)')}${esc(e.n)}</h3><div class="lbl" style="color:var(--teal)">${ic('check', 'width:18px;height:18px')}Καλύτερη επιλογή</div><ul class="list ok-l">${e.best.map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="lbl" style="color:var(--yel)">${ic('info', 'width:18px;height:18px')}Οκ, πού και πού</div><ul class="list mid-l">${e.ok.map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="lbl" style="color:#ffb3bf">${ic('x', 'width:18px;height:18px')}Απόφυγε</div><ul class="list no-l">${e.no.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
-  $('eoHol').innerHTML = `<h3 class="row">${ic('star', 'color:var(--yel)')}Γιορτές & τραπέζια</h3><ul class="list ok-l">` + C.holidays.map(r => `<li>${esc(r)}</li>`).join('') + '</ul>';
-}
-
-// ---------- ΟΔΗΓΙΕΣ
 function table(id, head, rows) { $(id).innerHTML = `<thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td${i === 0 ? ' class="n"' : ''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody>`; }
-const RIC = ['drop', 'flask', 'heart', 'leaf', 'sun', 'plate'];
-function renderGuide() {
-  $('rulesGrid').innerHTML = C.rules.map((r, i) => `<div class="glass pad"><div class="row mute small" style="font-weight:700">${ic(RIC[i] || 'info', 'color:var(--sky)')}${r.n}</div><div class="big" style="margin-top:6px">${r.big}</div><p class="small" style="margin-top:8px">${esc(r.txt)}</p></div>`).join('');
-  table('helpT', ['Τρόφιμο', 'Γιατί βοηθά', 'Πόσο'], C.helpers);
-  table('avoidT', ['Αποφεύγεις', 'Γιατί'], C.avoid);
-  table('subsT', ['Αντί για', 'Βάλε', 'Σχόλιο'], C.subs);
-  $('monster').innerHTML = `<h3 class="row">${ic('cup', 'color:var(--sky)')}${C.monster.t}</h3>` + C.monster.pts.map(([a, b]) => `<p><b>${esc(a)}.</b> ${esc(b)}</p>`).join('');
-  $('faq').innerHTML = `<h3 class="row">${ic('info', 'color:var(--sky)')}Οι ερωτήσεις σου</h3>` + C.faq.map(([a, b]) => `<p><b style="color:var(--sky)">${esc(a)}</b><br>${esc(b)}</p>`).join('');
-}
 
 // ---------- ΑΣΚΗΣΗ
 function renderExercise() {
@@ -384,29 +371,7 @@ function renderExercise() {
   $('exNotes').innerHTML = `<h3 class="row">${ic('info', 'color:var(--sky)')}Πώς τις κάνεις</h3><p>${esc(C.exNotes)}</p><div class="tip">${ic('heart', 'width:18px;height:18px;color:var(--coral)')}<span>Γιατί και ενδυνάμωση, όχι μόνο περπάτημα; Ο μυς «καίει» γλυκόζη και τριγλυκερίδια, προστατεύει από τον διαβήτη και κρατά ψηλά τον μεταβολισμό στη δίαιτα.</span></div>`;
 }
 
-// ---------- ΠΡΟΟΔΟΣ & ΕΠΙΒΡΑΒΕΥΣΕΙΣ
-function badgeList() { // όσες επιβραβεύσεις κερδίσεις μένουν και στους επόμενους κύκλους
-  const L = badgeRaw(); S.bdg = S.bdg || []; let ch = false;
-  for (const b of L) { if (b[3] && !S.bdg.includes(b[1])) { S.bdg.push(b[1]); ch = true; } b[3] = b[3] || S.bdg.includes(b[1]); }
-  if (ch) save(); return L;
-}
-function badgeRaw() {
-  const ws = S.log.filter(x => x.w).sort((a, b) => a.d.localeCompare(b.d)), last = ws.length ? ws[ws.length - 1].w : C.profile.w, lost = C.profile.w - last;
-  const wl = S.log.filter(x => x.waist).sort((a, b) => a.d.localeCompare(b.d)), wLast = wl.length ? wl[wl.length - 1].waist : C.profile.waist;
-  const days = Array.from({ length: LEN }, (_, i) => doneCount(i + 1)), st = streak(), best = (() => { let b = 0, c = 0; for (const d of days) { c = d >= 4 ? c + 1 : 0; b = Math.max(b, c); } return b; })();
-  return [
-    ['star', 'Πρώτο βήμα', 'Πρώτο γεύμα ✓', days.some(d => d > 0)],
-    ['check', 'Τέλεια μέρα', '5/5 γεύματα', days.some(d => d === 5)],
-    ['flame', '3 μέρες σερί', '≥ 4/5 γεύματα', best >= 3],
-    ['flame', 'Εβδομάδα σερί', '7 μέρες', best >= 7],
-    ['flame', '2 εβδομάδες σερί', '14 μέρες', best >= 14],
-    ['trophy', '4 εβδομάδες!', 'Ολόκληρος κύκλος', best >= 24 || (TODAY === LEN && days.filter(d => d >= 4).length >= 24)],
-    ['scale', 'Πρώτο κιλό', '−1 κιλό', lost >= 1],
-    ['scale', '−3 κιλά', 'Συνεχίζεις δυνατά', lost >= 3],
-    ['medal', 'Στόχος −5%', '≈ ' + nf(C.profile.w * 0.05, 1) + ' κιλά', lost >= C.profile.w * 0.05],
-    ['ruler', 'Μέση −3 εκ.', 'Φεύγει το κοιλιακό', C.profile.waist - wLast >= 3]
-  ];
-}
+// ---------- ΠΡΟΟΔΟΣ
 // ---------- εβδομαδιαία στατιστικά (ανά προφίλ)
 const isF = () => C.profile.sex === 'Γυναίκα';
 const ddm = s => s.split('-').reverse().slice(0, 2).join('/');
@@ -494,34 +459,59 @@ function renderProgress() {
   const lostKg = C.profile.w - last, goal5 = C.profile.w * 0.05;
   const wl = log.filter(x => x.waist), lastWaist = wl.length ? wl[wl.length - 1].waist : C.profile.waist;
   const allChk = Object.values(S.chk).filter(Boolean).length, possible = TODAY * 5;
-  $('stats').innerHTML = [[nf(last, 2) + ' κ.', 'τελευταίο βάρος'], [(Math.abs(lostKg) < 0.05 ? '' : lostKg > 0 ? '−' : '+') + nf(Math.abs(lostKg), 1) + ' κ.', 'από ' + nf(C.profile.w, 2)], [nf(Math.min(100, Math.max(0, lostKg / goal5 * 100))) + '%', 'του στόχου −5%'], [nf(last / (C.profile.h / 100) ** 2, 1), 'ΔΜΣ'], [nf(lastWaist, 1) + ' εκ.', 'μέση (στόχος < ' + C.profile.waistGoal + ')'], [streak() + '', 'μέρες σερί']]
-    .map(([a, b]) => `<div class="stat"><b>${a}</b><span>${b}</span></div>`).join('') + `<div class="stat" style="grid-column:1/-1"><div class="row small"><span class="mute">Γεύματα ✓ σε αυτόν τον κύκλο</span><span class="sp"></span><b style="font-size:14px">${allChk}/${possible}</b></div><div class="prog" style="margin-top:6px"><i style="width:${possible ? Math.min(100, allChk / possible * 100) : 0}%"></i></div></div>`;
+  $('stats').innerHTML = '<div class="sts">' + [[nf(last, 2) + ' κ.', 'τελευταίο βάρος'], [(Math.abs(lostKg) < 0.05 ? '' : lostKg > 0 ? '−' : '+') + nf(Math.abs(lostKg), 1) + ' κ.', 'από ' + nf(C.profile.w, 2)], [nf(Math.min(100, Math.max(0, lostKg / goal5 * 100))) + '%', 'του στόχου −5%'], [nf(last / (C.profile.h / 100) ** 2, 1), 'ΔΜΣ'], [nf(lastWaist, 1) + ' εκ.', 'μέση (στόχος < ' + C.profile.waistGoal + ')'], [streak() + '', 'μέρες σερί']]
+    .map(([a, b]) => `<div class="stat glass"><b>${a}</b><span>${b}</span></div>`).join('') + `</div><div class="stat glass" style="margin-top:10px"><div class="row small"><span class="mute">Γεύματα ✓ σε αυτόν τον κύκλο</span><span class="sp"></span><b style="font-size:14px">${allChk}/${possible}</b></div><div class="prog" style="margin-top:6px"><i style="width:${possible ? Math.min(100, allChk / possible * 100) : 0}%"></i></div></div>`;
   $('logList').innerHTML = log.length ? '<ul class="list" style="margin-top:10px">' + log.slice().reverse().map(x => `<li>${esc(x.d.split('-').reverse().join('/'))}: ${[x.w && nfr(x.w, 1, 2) + ' κ.', x.waist && 'μέση ' + nf(x.waist, 1), x.fat && 'λίπος ' + nf(x.fat, 1) + '%', x.mus && 'μύες ' + nfr(x.mus, 1, 2) + ' κ.', x.wat && 'νερό ' + nf(x.wat, 1) + '%', x.vis && 'σπλαχν. ' + nfr(x.vis, 0, 1), x.hip && 'γλουτοί ' + nf(x.hip, 1)].filter(Boolean).join(' · ')} <button class="btn" style="min-height:32px;padding:2px 8px" data-del="${esc(x.id)}" aria-label="Διαγραφή μέτρησης">${ic('x', 'width:14px;height:14px')}</button></li>`).join('') + '</ul>' : '<p class="mute">Αφετηρία: ' + nf(C.profile.w, 2) + ' κιλά, μέση ' + nf(C.profile.waist, 1) + ' εκ. (' + C.profile.start + '). Μέτρηση κάθε Πέμπτη πρωί.</p>';
-  $('badges').innerHTML = badgeList().map(([i, t, s, on]) => `<div class="badge ${on ? 'on' : ''}"><span class="bi">${ic(i)}</span><b>${t}</b><span class="small mute">${s}</span></div>`).join('');
-  drawChart(); renderWeek();
+  drawCharts(); renderWeek();
   $('lgW').placeholder = nf(C.profile.w, 2).replace(/0$/, ''); $('lgWaist').placeholder = nf(C.profile.waist, 1);
   $('trackBox').innerHTML = `<h3 class="row">${ic('target', 'color:var(--sky)')}Πότε & πώς μετράς</h3>` + C.track.map(([a, b]) => `<p><b>${esc(a)}.</b> ${esc(b)}</p>`).join('');
   const bl = C.blood;
   $('bloodBox').innerHTML = `<h3 class="row">${ic('flask', 'color:var(--sky)')}Επόμενες εξετάσεις αίματος</h3><p><b style="color:var(--yel)">Πότε:</b> ${esc(bl.when)}</p><b>Επανάληψη</b><ul class="list">${bl.repeat.map(x => `<li>${esc(x)}</li>`).join('')}</ul><b>Πρόσθεσε (δεν τις είχες)</b><ul class="list">${bl.add.map(([a, b]) => `<li><b>${esc(a)}</b>: ${esc(b)}</li>`).join('')}</ul><b>Με παραπομπή γιατρού</b><ul class="list">${bl.doc.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
 }
-function drawChart() {
-  const svg = $('chart'), W = svg.clientWidth || 500, H = 240, pad = 36;
-  const pts = [{ d: iso(start), w: C.profile.w }, ...S.log.filter(x => x.w).sort((a, b) => a.d.localeCompare(b.d))];
-  const t0 = start.getTime(), t1 = Math.max(dateOf(LEN).getTime(), ...pts.map(p => new Date(p.d + 'T00:00').getTime()));
-  const ws = pts.map(p => p.w), lo = Math.min(...ws, C.profile.w * 0.95) - 0.5, hi = Math.max(...ws) + 0.8;
-  const X = t => pad + (t - t0) / (t1 - t0) * (W - pad - 14), Y = w => 18 + (hi - w) / (hi - lo) * (H - 18 - 30);
-  const goal = C.profile.w * 0.95;
-  let g = `<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${cc('#3b82f6')}" stop-opacity=".45"/><stop offset="1" stop-color="${cc('#3b82f6')}" stop-opacity="0"/></linearGradient></defs>`;
-  for (let k = Math.ceil(lo); k <= hi; k += Math.max(1, Math.round((hi - lo) / 5))) g += `<text x="4" y="${Y(k) + 4}" fill="${cc('#9db0d1')}" font-size="12">${k}</text><line x1="${pad}" x2="${W - 14}" y1="${Y(k)}" y2="${Y(k)}" stroke="rgba(255,255,255,.08)"/>`;
-  g += `<line x1="${pad}" x2="${W - 14}" y1="${Y(goal)}" y2="${Y(goal)}" stroke="#2dd4bf" stroke-dasharray="5 5"/><text x="${W - 16}" y="${Y(goal) - 6}" fill="#2dd4bf" font-size="12" text-anchor="end">στόχος −5%: ${nf(goal, 1)} κ.</text>`;
-  const xy = pts.map(p => [X(new Date(p.d + 'T00:00').getTime()), Y(p.w)]);
-  if (xy.length > 1) g += `<path d="M${xy.map(p => p.join(',')).join('L')}L${xy[xy.length - 1][0]},${H - 30}L${xy[0][0]},${H - 30}Z" fill="url(#ga)"/>`;
-  g += `<polyline fill="none" stroke="${cc('#60a5fa')}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="${xy.map(p => p.join(',')).join(' ')}"/>`;
-  g += xy.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="5" fill="${cc('#60a5fa')}" stroke="${cc('#050a18')}" stroke-width="2"/>${i === xy.length - 1 ? `<text x="${Math.min(x + 8, W - 50)}" y="${y - 10}" fill="${cc('#eaf1ff')}" font-size="13" font-weight="700">${nf(pts[i].w, 1)}</text>` : ''}`).join('');
-  g += `<text x="${pad}" y="${H - 8}" fill="${cc('#9db0d1')}" font-size="12">17/12</text><text x="${W - 14}" y="${H - 8}" fill="${cc('#9db0d1')}" font-size="12" text-anchor="end">${new Date(t1).getDate()}/${new Date(t1).getMonth() + 1}</text>`;
-  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = g;
+// γραμμικό γράφημα: ένας άξονας, γραμμές ανά σειρά, προαιρετικές γραμμές-στόχοι
+const tOf = d => new Date(d + 'T00:00').getTime();
+function lineChart(el, H, ser, o = {}) {
+  const svg = el.tagName === 'svg' ? el : (el.querySelector('svg') || el.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'svg')));
+  const W = svg.clientWidth || el.clientWidth || 500, padL = 40, padR = 16, top = 18, bot = 26;
+  const all = ser.flatMap(s => s.pts), goals = (o.goals || []);
+  const t0 = start.getTime(), t1 = Math.max(dateOf(LEN).getTime(), ...all.map(p => tOf(p.d)));
+  const vs = [...all.map(p => p.v), ...goals.filter(g => g.fit).map(g => g.v)];
+  let lo = Math.min(...vs), hi = Math.max(...vs); const span = Math.max(hi - lo, o.minSpan || 2); lo -= span * 0.15; hi += span * 0.15;
+  if (o.zero) { lo = Math.min(lo, -span * 0.25); hi = Math.max(hi, span * 0.25); }
+  const X = t => padL + (t - t0) / (t1 - t0) * (W - padL - padR), Y = v => top + (hi - v) / (hi - lo) * (H - top - bot);
+  const stp = [0.5, 1, 2, 5, 10, 20].find(x => (hi - lo) / x <= 5) || 50, dec = stp < 1 ? 1 : 0, mu = cc('#9db0d1');
+  let g = '';
+  for (let k = Math.ceil(lo / stp) * stp; k <= hi; k += stp) g += `<text x="${padL - 6}" y="${Y(k) + 4}" fill="${mu}" font-size="11" text-anchor="end">${(o.sign && k > 0 ? '+' : '') + nf(k, dec)}</text><line x1="${padL}" x2="${W - padR}" y1="${Y(k)}" y2="${Y(k)}" stroke="rgba(255,255,255,${o.zero && Math.abs(k) < 1e-9 ? '.3' : '.07'})"/>`;
+  for (const gl of goals) if (gl.v >= lo && gl.v <= hi) g += `<line x1="${padL}" x2="${W - padR}" y1="${Y(gl.v)}" y2="${Y(gl.v)}" stroke="#2dd4bf" stroke-dasharray="5 5"/><text x="${W - padR - 2}" y="${Y(gl.v) - 6}" fill="${cc('#eaf1ff')}" font-size="11" text-anchor="end">${gl.l}</text>`;
+  for (const s of ser) {
+    const xy = s.pts.map(p => [X(tOf(p.d)), Y(p.v)]);
+    if (s.area && xy.length > 1) g += `<defs><linearGradient id="ga${el.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.c}" stop-opacity=".35"/><stop offset="1" stop-color="${s.c}" stop-opacity="0"/></linearGradient></defs><path d="M${xy.map(p => p.join(',')).join('L')}L${xy[xy.length - 1][0]},${H - bot}L${xy[0][0]},${H - bot}Z" fill="url(#ga${el.id})"/>`;
+    if (xy.length > 1) g += `<polyline fill="none" stroke="${s.c}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${xy.map(p => p.join(',')).join(' ')}"/>`;
+    g += xy.map(([x, y], i) => `<g><circle cx="${x}" cy="${y}" r="12" fill="transparent"/><circle cx="${x}" cy="${y}" r="4.5" fill="${s.c}" stroke="${cc('#0f1932')}" stroke-width="2"/><title>${ddm(s.pts[i].d)}: ${(o.sign && s.pts[i].v > 0 ? '+' : '') + nfr(s.pts[i].v, 0, o.dec ?? 1)}${o.unit || ''}${s.l ? ' (' + s.l + ')' : ''}</title></g>`).join('');
+    if (xy.length) { const [x, y] = xy[xy.length - 1], v = s.pts[s.pts.length - 1].v; g += `<text x="${Math.min(x + 8, W - padR - 34)}" y="${y - 9}" fill="${cc('#eaf1ff')}" font-size="12" font-weight="700">${(o.sign && v > 0 ? '+' : '') + nfr(v, 0, o.dec ?? 1)}</text>`; }
+  }
+  g += `<text x="${padL}" y="${H - 6}" fill="${mu}" font-size="11">${ddm(iso(start))}</text><text x="${W - padR}" y="${H - 6}" fill="${mu}" font-size="11" text-anchor="end">${new Date(t1).getDate()}/${new Date(t1).getMonth() + 1}</text>`;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('role', 'img'); svg.innerHTML = g;
 }
-const chartRO = new ResizeObserver(() => { if ($('v-progress').classList.contains('on')) drawChart(); }); chartRO.observe($('chart'));
+function chartBox(id, H, ser, o, empty) {
+  const el = $(id);
+  if (!ser.some(s => s.pts.length >= (o.need || 1))) { el.innerHTML = `<div class="chE">${empty}</div>`; return; }
+  if (!el.querySelector('svg')) el.innerHTML = '<svg></svg>' + (o.legend ? '<div class="chL"></div>' : '');
+  lineChart(el, H, ser, o);
+  if (o.legend) el.querySelector('.chL').innerHTML = ser.map(s => `<span><i style="background:${s.c}"></i>${s.l}</span>`).join('');
+}
+function drawCharts() {
+  const blue = cc('#60a5fa'), w0 = C.profile.w;
+  lineChart($('chart'), 220, [{ pts: [{ d: iso(start), v: w0 }, ...series('w').filter(x => x.d >= iso(start)).map(x => ({ d: x.d, v: x.w }))], c: blue, area: true }], { goals: [{ v: w0 * 0.95, l: 'στόχος −5%: ' + nf(w0 * 0.95, 1) + ' κ.', fit: true }, { v: w0 * 0.9, l: '−10%: ' + nf(w0 * 0.9, 1) + ' κ.' }], unit: ' κ.', minSpan: 4 });
+  lineChart($('chWaist'), 220, [{ pts: [{ d: iso(start), v: C.profile.waist }, ...series('waist').filter(x => x.d >= iso(start)).map(x => ({ d: x.d, v: x.waist }))], c: blue, area: true }], { goals: [{ v: C.profile.waistGoal, l: 'στόχος < ' + C.profile.waistGoal + ' εκ.', fit: true }], unit: ' εκ.', minSpan: 4 });
+  const fs = series('fat').map(x => ({ d: x.d, w: valAt('w', x.d), f: x.fat })).filter(x => x.w), ms = series('mus');
+  const fk = fs.map(x => ({ d: x.d, v: x.w * x.f / 100 })), mk = ms.map(x => ({ d: x.d, v: x.mus }));
+  const rel = a => a.map(p => ({ d: p.d, v: Math.round((p.v - a[0].v) * 10) / 10 }));
+  chartBox('chFM', 200, [{ pts: rel(fk), c: '#e76624', l: 'Κιλά λίπους' }, { pts: rel(mk), c: '#00a888', l: 'Μυϊκή μάζα' }], { zero: true, sign: true, unit: ' κ.', legend: true, minSpan: 2 }, 'Θα εμφανιστεί με τη 1η μέτρηση λίπους % και μυϊκής μάζας από τη ζυγαριά.');
+  chartBox('chFat', 170, [{ pts: series('fat').map(x => ({ d: x.d, v: x.fat })), c: blue }], { unit: '%', minSpan: 3 }, 'Από τη ζυγαριά λιπομέτρησης.');
+  chartBox('chVis', 170, [{ pts: series('vis').map(x => ({ d: x.d, v: x.vis })), c: blue }], { goals: [{ v: 9.5, l: 'φυσιολογικό < 10' }], minSpan: 3 }, 'Από τη ζυγαριά λιπομέτρησης.');
+}
+const chartRO = new ResizeObserver(() => { if ($('v-progress').classList.contains('on')) drawCharts(); }); chartRO.observe($('chart'));
 
 // ---------- κομφετί & μηνύματα
 const fx = $('fx'), cx = fx.getContext('2d'); let parts = [], raf = 0;
@@ -542,11 +532,11 @@ let toastT;
 function toast(icon, msg) { const t = $('toast'); t.innerHTML = ic(icon, 'color:var(--yel)') + '<span>' + esc(msg) + '</span>'; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 3200); }
 
 // ---------- πλοήγηση
-const R = { today: renderToday, plan: renderPlan, labs: renderLabs, calc: renderCalc, recipes: renderRecipes, shop: renderShop, swaps: renderSwaps, eatout: renderEatout, guide: renderGuide, exercise: renderExercise, progress: renderProgress };
+const R = { today: renderToday, plan: renderPlan, labs: renderLabs, calc: renderCalc, recipes: renderRecipes, shop: renderShop, swaps: renderSwaps, exercise: renderExercise, progress: renderProgress };
 $('side').innerHTML = NAV.map(x => x ? `<a class="nl" href="#${x[0]}">${ic(x[2])}${x[1]}</a>` : '<div class="nsep"></div>').join('');
-$('tabs').innerHTML = NAV.slice(0, 5).map(x => `<a href="#${x[0]}">${ic(x[2])}${x[1]}</a>`).join('') + `<button id="more" aria-expanded="false" aria-controls="sheet">${ic('grid')}Άλλα</button>`;
-$('sheet').innerHTML = NAV.slice(6).map(x => `<a href="#${x[0]}">${ic(x[2], 'color:var(--sky)')}${x[1]}</a>`).join('');
-$('mClose').innerHTML = ic('x');
+$('tabs').innerHTML = NAV.slice(0, NT).map(x => `<a href="#${x[0]}">${ic(x[2])}${x[1]}</a>`).join('') + `<button id="more" aria-expanded="false" aria-controls="sheet">${ic('grid')}Άλλα</button>`;
+$('sheet').innerHTML = MORE.map(x => `<a href="#${x[0]}">${ic(x[2], 'color:var(--sky)')}${x[1]}</a>`).join('');
+$('mClose').innerHTML = ic('x'); $('lgClose').innerHTML = ic('x'); $('lgOpen').innerHTML = ic('plus', 'width:18px;height:18px') + 'Νέα μέτρηση';
 function renderProf() { const h = Object.entries(PROF).map(([k, p]) => `<button aria-pressed="${k === PK}" data-prof="${k}">${esc(p.name)}</button>`).join(''); $('profSw').innerHTML = h; $('profSwM').innerHTML = h; }
 renderProf();
 const cur = () => { const h = location.hash.slice(1); return VIEWS.includes(h) ? h : 'today'; };
@@ -554,7 +544,7 @@ function show() {
   const v = cur();
   for (const x of VIEWS) $('v-' + x).classList.toggle('on', x === v);
   for (const a of document.querySelectorAll('#side a, #tabs a')) a.setAttribute('aria-current', a.getAttribute('href') === '#' + v ? 'page' : 'false');
-  const inMore = NAV.slice(6).some(x => x[0] === v); $('more').setAttribute('aria-current', inMore ? 'page' : 'false');
+  const inMore = MORE.some(x => x[0] === v); $('more').setAttribute('aria-current', inMore ? 'page' : 'false');
   $('sheet').classList.remove('on'); $('more').setAttribute('aria-expanded', 'false');
   R[v]();
 }
@@ -581,7 +571,7 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('click', e => {
   const b = e.target.closest('button');
-  if (!b) { if (e.target === $('modal')) $('modal').classList.remove('on'); if (!e.target.closest('#sheet')) { $('sheet').classList.remove('on'); } return; }
+  if (!b) { if (e.target === $('modal')) $('modal').classList.remove('on'); if (e.target === $('lgModal')) $('lgModal').classList.remove('on'); if (!e.target.closest('#sheet')) { $('sheet').classList.remove('on'); } return; }
   if (b.id === 'more') { const on = $('sheet').classList.toggle('on'); b.setAttribute('aria-expanded', on); return; }
   if (b.dataset.prof) { // αλλαγή προφίλ
     if (b.dataset.prof !== PK) { PK = b.dataset.prof; try { localStorage.setItem('piato.prof', PK); } catch (e) {} C = mkC(PK); calcT(); renderProf(); rerender(); toast('check', 'Προφίλ: ' + PROF[PK].name); }
@@ -589,6 +579,8 @@ document.addEventListener('click', e => {
   }
   if (b.dataset.rec) openRecipe(b.dataset.rec);
   else if (b.id === 'mClose') $('modal').classList.remove('on');
+  else if (b.id === 'lgClose') $('lgModal').classList.remove('on');
+  else if (b.id === 'lgOpen') { $('lgDate').value = iso(new Date()); $('lgModal').classList.add('on'); $('lgW').focus(); }
   else if (b.id === 'nextFact') { factI = (factI + 1) % C.facts.length; $('tFact').textContent = C.facts[factI]; }
   else if (b.dataset.week) { selDay = WEEKS[+b.dataset.week][0]; renderPlan(); }
   else if (b.dataset.day) { selDay = +b.dataset.day; renderPlan(); }
@@ -605,17 +597,17 @@ document.addEventListener('click', e => {
   else if (b.dataset.del) { S.log = S.log.filter(x => x.id !== b.dataset.del); save(); renderProgress(); }
 });
 $('rq').addEventListener('input', renderRecipes);
-addEventListener('keydown', e => { if (e.key === 'Escape') { $('modal').classList.remove('on'); $('sheet').classList.remove('on'); } });
+addEventListener('keydown', e => { if (e.key === 'Escape') { $('modal').classList.remove('on'); $('lgModal').classList.remove('on'); $('sheet').classList.remove('on'); } });
 $('lgDate').value = iso(new Date());
 $('logForm').addEventListener('submit', e => {
   e.preventDefault();
   const F = { w: 'lgW', waist: 'lgWaist', fat: 'lgFat', mus: 'lgMus', wat: 'lgWat', vis: 'lgVis', hip: 'lgHip' }, d = $('lgDate').value, got = {};
   for (const [k, id] of Object.entries(F)) { const v = parseFloat($(id).value); if (v > 0) got[k] = v; }
   if (!d || !Object.keys(got).length) return;
-  const before = badgeList().filter(b => b[3]).length, ex = S.log.find(x => x.d === d);
+  const ex = S.log.find(x => x.d === d);
   if (ex) Object.assign(ex, got, { t: Date.now() }); else S.log.push({ id: d + '-' + Date.now().toString(36), d, w: null, waist: null, ...got, t: Date.now() });
-  save(); for (const id of Object.values(F)) $(id).value = ''; renderProgress();
-  const nb = badgeList().filter(b => b[3]); if (nb.length > before) { confetti(); toast('medal', 'Νέα επιβράβευση: ' + nb[nb.length - 1][1]); } else toast('check', 'Η μέτρηση αποθηκεύτηκε.');
+  save(); for (const id of Object.values(F)) $(id).value = ''; $('lgModal').classList.remove('on'); renderProgress();
+  toast('check', 'Η μέτρηση αποθηκεύτηκε.');
 });
 show();
 }

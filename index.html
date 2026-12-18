@@ -7,7 +7,12 @@
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Piato</title>
-<meta name="claude:search" content="Προσωπικό πρόγραμμα διατροφής σε κύκλο 4 εβδομάδων σε στυλ εφαρμογής κινητού, με μπλε γυάλινες κάρτες και δακτυλίους προόδου. Ο χρήστης τσεκάρει τα 5 γεύματα της ημέρας, αλλάζει γεύμα με ισοδύναμο, ανοίγει συνταγές, βλέπει λίστα ψωνιών, κερδίζει σερί και επιβραβεύσεις και καταγράφει βάρος και μέση. Μοιάζει με meal planner και fitness tracker.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#050a18">
+<meta name="apple-mobile-web-app-title" content="Piato">
+<meta name="claude:search" content="Προσωπικό πρόγραμμα διατροφής σε κύκλο 4 εβδομάδων σε στυλ εφαρμογής κινητού, με μπλε γυάλινες κάρτες και δακτυλίους προόδου. Ο χρήστης τσεκάρει τα 5 γεύματα της ημέρας, αλλάζει γεύμα με ισοδύναμο, ανοίγει συνταγές, βλέπει λίστα ψωνιών, κερδίζει σερί και καταγράφει βάρος και μέση. Μοιάζει με meal planner και fitness tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -176,16 +181,14 @@ label.f{display:grid;gap:5px;font-size:13px;color:var(--mute);font-weight:600}
 .list{margin:0;padding-left:20px}.list li{margin:5px 0}
 .ok-l li::marker{color:var(--teal)}.no-l li::marker{color:var(--coral)}.mid-l li::marker{color:var(--yel)}
 .lbl{display:flex;gap:6px;align-items:center;font-weight:700;margin-top:10px}
-.lgf{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));align-items:end}.lgf .lgh{grid-column:1/-1;margin:8px 0 -4px;font-size:13px;font-weight:700;color:var(--sky)}.lgf .lgn{grid-column:1/-1;margin:0}
+.lgf{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));align-items:end}.lgf .lgh{grid-column:1/-1;margin:8px 0 -4px;font-size:13px;font-weight:700;color:var(--sky)}.lgf .lgn{grid-column:1/-1;margin:0}.lgf .lgs{grid-column:1/-1;width:100%;justify-content:center}
 .wkg{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr))}@media(max-width:600px){.wkg{grid-template-columns:1fr 1fr;gap:8px}.wkt{padding:10px 11px}.wkt b{font-size:20px}}.wkt{padding:12px 14px;border:1px solid var(--st);border-radius:var(--r);background:var(--g1)}.wkt .l{font-size:13px;color:var(--mute);font-weight:600}.wkt b{display:block;font-size:24px;font-weight:800;letter-spacing:-.02em;margin:2px 0 1px}.wkt .dl{font-size:13px;font-weight:700}.dl.good{color:var(--teal)}.dl.bad{color:var(--coral)}.dl.eq{color:var(--mute)}.wkt .wx{font-size:12px;color:var(--mute);margin-top:3px;line-height:1.35}.wsum{margin:4px 0 14px}.wsum li{margin:4px 0}
 .stat b{display:block;font-size:clamp(24px,3.2vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
 .stat span{color:var(--mute);font-size:13px}
-.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr));gap:10px}
-.badge{display:grid;justify-items:center;text-align:center;gap:6px;padding:14px 8px;border:1px solid var(--st);border-radius:var(--r);background:var(--g1);font-size:13px;font-weight:600;color:var(--mute)}
-.badge .bi{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--g2);color:var(--mute)}
-.badge.on{color:var(--ink);border-color:rgba(252,211,77,.45);background:rgba(252,211,77,.08)}
-.badge.on .bi{background:linear-gradient(135deg,#fde68a,#f59e0b);color:#3b2003}
-#chart{width:100%;height:240px;display:block}
+.ch,.chm svg{width:100%;height:220px;display:block}.chm svg{height:170px}.chm{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}.chs{margin:-6px 0 4px}.chE{display:grid;place-items:center;min-height:160px;text-align:center;color:var(--mute);font-size:14px;padding:10px;border:1px dashed var(--st);border-radius:var(--r)}.chL{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:4px}.chL i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.sts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px}.sts .stat{padding:12px 14px}.sts .stat b{font-size:clamp(20px,2.6vw,26px)}
+#lgModal>.glass{max-width:620px}
+.dys{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}.dys span{font-size:11px;font-weight:700;line-height:1;padding:3px 5px;border-radius:3px;background:rgba(var(--A),.16);color:var(--sky2);border:1px solid rgba(var(--A),.3)}.shop li.got .dys span{opacity:.5}
 .modal{position:fixed;inset:0;z-index:60;background:rgba(3,7,18,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow-y:auto}
 .modal.on{display:flex}
 .modal>.glass{max-width:780px;width:100%;position:relative;background:rgba(var(--PN),.72);animation:rise .3s ease}
@@ -198,7 +201,7 @@ label.f{display:grid;gap:5px;font-size:13px;color:var(--mute);font-weight:600}
 @media(min-width:861px){.toast{bottom:28px}}
 /* επιλογή εβδομάδας & ημέρας */
 .seg.wk{display:grid;grid-template-columns:repeat(5,1fr);width:100%;max-width:680px;gap:4px;padding:5px}
-.seg.wk button{display:grid;gap:2px;padding:8px 4px;line-height:1.15;min-height:48px;transition:background .25s,color .25s}
+.seg.wk button{display:grid;place-content:center;text-align:center;gap:2px;padding:8px 4px;line-height:1.15;min-height:48px;transition:background .25s,color .25s}
 .seg.wk button span{font-size:11px;font-weight:500;opacity:.7}
 .seg.wk button:hover{color:var(--ink);background:var(--g1)}
 .seg.wk button[aria-pressed=true]{background:linear-gradient(135deg,var(--blue),var(--blue3));color:#fff;box-shadow:0 6px 16px -8px rgba(var(--A),.9),0 1px 0 rgba(255,255,255,.2) inset}
@@ -292,23 +295,7 @@ footer{color:var(--mute);font-size:13px;margin-top:40px;padding-top:16px;border-
       <div class="grid g2" id="swapGrid"></div>
     </section>
 
-    <section class="view" id="v-eatout">
-      <h2>Φαγητό απ' έξω</h2>
-      <div class="glass pad" id="eoRules" style="margin-bottom:14px"></div>
-      <div class="grid g2" id="eoGrid"></div>
-      <div class="glass pad" style="margin-top:14px" id="eoHol"></div>
-    </section>
 
-    <section class="view" id="v-guide">
-      <h2>Οδηγίες</h2>
-      <div class="grid g3" id="rulesGrid"></div>
-      <div class="grid g2" style="margin-top:14px">
-        <div class="glass pad"><h3>Τροφές που βοηθούν χοληστερόλη &amp; ήπαρ</h3><div class="scroll"><table class="stack" id="helpT"></table></div></div>
-        <div class="glass pad"><h3>Τι αποφεύγεις και γιατί</h3><div class="scroll"><table class="stack" id="avoidT"></table></div></div>
-      </div>
-      <div class="glass pad" style="margin-top:14px"><h3>Υποκατάστατα: τηγανητά, αλλαντικά, κίτρινα τυριά</h3><div class="scroll"><table class="stack" id="subsT"></table></div></div>
-      <div class="grid g2" style="margin-top:14px"><div class="glass pad" id="monster"></div><div class="glass pad" id="faq"></div></div>
-    </section>
 
     <section class="view" id="v-exercise">
       <h2>Άσκηση</h2>
@@ -318,10 +305,28 @@ footer{color:var(--mute);font-size:13px;margin-top:40px;padding-top:16px;border-
     </section>
 
     <section class="view" id="v-progress">
-      <h2>Πρόοδος</h2>
-      <div class="grid g2">
-        <div class="glass pad">
-          <h3>Νέα μέτρηση</h3>
+      <div class="row" style="margin-bottom:14px"><h2 style="margin:0">Πρόοδος</h2><span class="sp"></span><button class="btn pri" id="lgOpen" type="button"></button></div>
+      <div id="stats"></div>
+      <div class="glass pad" id="weekBox" style="margin-top:14px"></div>
+      <div class="grid g2" style="margin-top:14px">
+        <div class="glass pad"><h3>Βάρος στον χρόνο</h3><svg id="chart" class="ch" role="img" aria-label="Γράφημα βάρους"></svg></div>
+        <div class="glass pad"><h3>Λίπος & μυϊκή μάζα</h3><p class="small mute chs">Αλλαγή σε κιλά από την 1η μέτρηση της ζυγαριάς</p><div id="chFM"></div></div>
+        <div class="glass pad"><h3>Περίμετρος μέσης</h3><svg id="chWaist" class="ch" role="img" aria-label="Γράφημα περιμέτρου μέσης"></svg></div>
+        <div class="glass pad"><h3>Λίπος % & σπλαχνικό λίπος</h3><div class="grid chm"><div><p class="small mute chs">Λίπος (%)</p><div id="chFat"></div></div><div><p class="small mute chs">Σπλαχνικό λίπος</p><div id="chVis"></div></div></div></div>
+      </div>
+      <div class="glass pad" style="margin-top:14px"><h3>Ιστορικό μετρήσεων</h3><div id="logList" class="small"></div></div>
+      <div class="glass pad" id="trackBox" style="margin-top:14px"></div>
+      <div class="glass pad" id="bloodBox" style="margin-top:14px"></div>
+    </section>
+
+    <footer>Διατροφική καθοδήγηση, δεν αντικαθιστά τον γιατρό σου. Οι θερμίδες είναι υπολογισμοί από πίνακες σύστασης τροφίμων· τα γεύματα «έξω» είναι ενδεικτικά.</footer>
+  </main>
+</div>
+
+<nav class="tabs glass" id="tabs" aria-label="Κύριες ενότητες"></nav>
+<div class="sheet glass" id="sheet" aria-label="Περισσότερες ενότητες"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="glass pad"><button class="x" id="mClose" aria-label="Κλείσιμο"></button><div id="mBody"></div></div></div>
+<div class="modal" id="lgModal" role="dialog" aria-modal="true" aria-labelledby="lgTitle"><div class="glass pad"><button class="x" id="lgClose" aria-label="Κλείσιμο"></button><h2 id="lgTitle" style="padding-right:54px">Νέα μέτρηση</h2>
           <form id="logForm" class="grid lgf">
             <label class="f">Ημερομηνία<input type="date" id="lgDate" required></label>
             <label class="f">Βάρος (κιλά)<input type="number" id="lgW" step="0.05" min="40" max="250" inputmode="decimal"></label>
@@ -333,25 +338,9 @@ footer{color:var(--mute);font-size:13px;margin-top:40px;padding-top:16px;border-
             <label class="f">Σπλαχνικό λίπος<input type="number" id="lgVis" step="0.5" min="1" max="60" inputmode="decimal"></label>
             <p class="lgh">Κάθε 2 εβδομάδες</p>
             <label class="f">Γλουτοί (εκ.)<input type="number" id="lgHip" step="0.5" min="60" max="200" inputmode="decimal"></label>
-            <button class="btn pri" type="submit">Αποθήκευση</button>
             <p class="small mute lgn">Συμπλήρωσε μόνο όσα μέτρησες. Αν ξαναπεράσεις στην ίδια ημερομηνία, τα νέα προστίθενται στα προηγούμενα.</p>
-          </form>
-          <div class="grid" id="stats" style="margin-top:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))"></div>
-        </div>
-        <div class="glass pad"><h3>Βάρος στον χρόνο</h3><svg id="chart" role="img" aria-label="Γράφημα βάρους"></svg><div id="logList" class="small"></div></div>
-      </div>
-      <div class="glass pad" id="weekBox" style="margin-top:14px"></div>
-      <div class="glass pad" style="margin-top:14px"><h3>Επιβραβεύσεις</h3><div class="badges" id="badges"></div></div>
-      <div class="grid g2" style="margin-top:14px"><div class="glass pad" id="trackBox"></div><div class="glass pad" id="bloodBox"></div></div>
-    </section>
-
-    <footer>Διατροφική καθοδήγηση, δεν αντικαθιστά τον γιατρό σου. Οι θερμίδες είναι υπολογισμοί από πίνακες σύστασης τροφίμων· τα γεύματα «έξω» είναι ενδεικτικά.</footer>
-  </main>
-</div>
-
-<nav class="tabs glass" id="tabs" aria-label="Κύριες ενότητες"></nav>
-<div class="sheet glass" id="sheet" aria-label="Περισσότερες ενότητες"></div>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="glass pad"><button class="x" id="mClose" aria-label="Κλείσιμο"></button><div id="mBody"></div></div></div>
+            <button class="btn pri lgs" type="submit">Αποθήκευση</button>
+          </form></div></div>
 <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 
