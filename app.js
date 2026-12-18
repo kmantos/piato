@@ -134,7 +134,7 @@ if (ST.cyc !== CYC) { for (const k in ST.p) ST.p[k].chk = {}; ST.shop = {}; ST.c
 function tot(ing) { const t = { k: 0, p: 0, c: 0, f: 0, fib: 0, sf: 0 }; for (const [id, g] of ing) { const x = F[id], r = x.per ? g : g / 100; for (const k in t) t[k] += x[k] * r; } return t; }
 const pmap = (id, pk = PK) => PROF[pk].map[id] || id; // το γεύμα που τρώει αυτό το προφίλ στη θέση του αρχικού
 const orig = (n, i, pk = PK) => (PROF[pk].dayMap || {})[n + '-' + SLOTS[i][0]] || pmap(P[n - 1][i], pk); // αρχικό γεύμα της μέρας για το προφίλ
-const ingP = (id, pk = PK) => scaleIng(MB[id].ing, PROF[pk].scale); // ποσότητες του προφίλ
+const ingP = (id, pk = PK) => MB[id].ns ? MB[id].ing : scaleIng(MB[id].ing, PROF[pk].scale); // ποσότητες του προφίλ
 let mealT = {};
 const calcT = () => { mealT = Object.fromEntries(M.map(m => [m.id, tot(ingP(m.id))])); };
 calcT();
@@ -283,7 +283,7 @@ function renderCalc() {
 }
 
 // ---------- ΣΥΝΤΑΓΕΣ
-const PREP = { r_muffins: 'muffin', r_oatbars: 'oatbar' };
+const PREP = { r_oatbars: 'oatbar' };
 const recipeMeal = rid => M.find(m => m.recipe === rid);
 function rIcon(rid) { const s = C.recipes[rid][0].toLowerCase(); return PREP[rid] ? 'pot' : /σολομ|τσιπουρ|τόνο|κροκέτ/.test(s) ? 'fish' : /φακ|σπανακ|κολοκυθ|γεμιστ/.test(s) ? 'leaf' : /πανκέικ|ομελέτα|ποπ/.test(s) ? 'sun' : 'plate'; }
 function openRecipe(rid) {
@@ -308,7 +308,7 @@ function renderRecipes() {
 
 // ---------- ΨΩΝΙΑ
 let shopW = Math.max(0, weekOf(TODAY));
-const PCS = { chburger: ['μπιφτέκι', 'μπιφτέκια'], muffin: ['μάφιν', 'μάφιν'], oatbar: ['μπάρα', 'μπάρες'] };
+const PCS = { chburger: ['μπιφτέκι', 'μπιφτέκια'], oatbar: ['μπάρα', 'μπάρες'] };
 const PACK = { chslice: [100, 'συσκ. 100 γρ.'], peas: [500, 'σακ. 500 γρ.'] };
 const PIECE = { chslice: 15, egg: 50, banana: 120, apple: 160, orange: 160, mand: 80, pear: 170, kiwi: 75, tomato: 120, carrot: 70, zucchini: 200, onion: 100, potato: 150, sweetpot: 200, pita: 85, bun: 70, tortilla: 60, tuna: 112, avocado: 200 };
 const PIECEN = { chslice: 'φέτες', egg: 'αυγά', banana: 'μπανάνες', apple: 'μήλα', orange: 'πορτοκάλια', mand: 'μανταρίνια', pear: 'αχλάδια', kiwi: 'ακτινίδια', tomato: 'ντομάτες', carrot: 'καρότα', zucchini: 'κολοκυθάκια', onion: 'κρεμμύδια', potato: 'πατάτες', sweetpot: 'γλυκοπατάτες', pita: 'πίτες', bun: 'ψωμάκια', tortilla: 'τορτίγιες', tuna: 'κονσέρβες', avocado: 'αβοκάντο' };
