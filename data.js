@@ -11,7 +11,6 @@
     tortilla: f('Τορτίγια', 'ntou', 310, 8, 51, 8, 2.5, 3, 'έτοιμο', [60, 'τορτίγια']),
     bun: f('Ψωμάκι burger', 'ntou', 270, 9, 49, 4, 2.5, 1, 'έτοιμο', [70, 'ψωμάκι']),
     rusk: f('Φρυγανιές', 'ntou', 405, 12, 72, 6.5, 4, 1.5, 'έτοιμο', [9, 'φρυγανιά']),
-    creamch: f('Τυρί κρέμα light (τύπου Philadelphia Light)', 'gal', 150, 7, 4.5, 11, 0, 7.3, 'έτοιμο', [15, 'κ.σ.']),
     ricecake: f('Καλαμποκογκοφρέτες Agrino (σκέτες)', 'ntou', 373, 8, 78, 2.3, 4, 0.3, 'έτοιμο', [6, 'γκοφρέτα']),
     rice: f('Ρύζι λευκό (νυχάκι, γλασέ ή καρολίνα)', 'ntou', 355, 7, 79, 0.6, 1, 0.2, 'ωμό', [12, 'κ.σ.'], [3, 'βρασμένο', 160, 'φλιτζ.']),
     pasta: f('Ζυμαρικά (σιμιγδάλι)', 'ntou', 355, 12.5, 71, 1.5, 3, 0.3, 'ωμό', null, [2.3, 'βρασμένα', 140, 'φλιτζ.']),
@@ -87,14 +86,14 @@
   const m = (id, slot, n, ing, x = {}) => ({ id, slot, n, ing, ...x });
   const M = [
     // ΠΡΩΙΝΑ (~380-450)
-    m('pr_turkey_toast', 'b', 'Τοστ με γαλοπούλα καπνιστή, τυρί light & ντομάτα, ακτινίδιο & μανταρίνι', [['toast', 50], ['chslice', 75], ['cheese', 20], ['tomato', 120], ['kiwi', 75], ['mand', 80]], { time: 5, tip: 'Το αλμυρό πρωινό σου, στη θέση του τοστ με μπέικον: ίδια γεύση, 1/3 των κορεσμένων.' }),
-    m('pr_wrap', 'b', 'Τορτίγια με γαλοπούλα καπνιστή, τυρί light & ντομάτα, ακτινίδιο', [['tortilla', 60], ['chslice', 75], ['cheese', 20], ['tomato', 100], ['kiwi', 75]], { time: 3, tip: 'Τύλιξε σφιχτά σε λαδόκολλα ή αλουμινόχαρτο και παίρνεται εύκολα στη δουλειά. Αν θες ζεστή, 1 λεπτό σε αντικολλητικό τηγάνι χωρίς λάδι.' }),
-    m('pr_wrap_m', 'b', 'Τορτίγια με γαλοπούλα καπνιστή, τυρί light & ντομάτα', [['tortilla', 60], ['chslice', 60], ['cheese', 15], ['tomato', 100]], { time: 3, ns: true, tip: 'Ολόκληρη τορτίγια, χωρίς φρούτο: έτσι βγαίνει στις θερμίδες σου. Τύλιξε σφιχτά σε λαδόκολλα για τη δουλειά.' }),
-    m('pr_tt_apple', 'b', 'Τοστ με γαλοπούλα καπνιστή, τυρί light & ντομάτα, μήλο', [['toast', 50], ['chslice', 75], ['cheese', 20], ['tomato', 120], ['apple', 175]], { time: 5 }),
-    m('pr_tt_mand', 'b', 'Τοστ με γαλοπούλα καπνιστή, τυρί light & ντομάτα, 2 μανταρίνια', [['toast', 50], ['chslice', 75], ['cheese', 20], ['tomato', 120], ['mand', 175]], { time: 5 }),
+    m('pr_turkey_toast', 'b', 'Τοστ με γαλοπούλα καπνιστή, τυρί light & ντομάτα, ακτινίδιο & μανταρίνι', [['toast', 50], ['chslice', 30], ['cheese', 20], ['tomato', 120], ['kiwi', 75], ['mand', 80]], { time: 5, tip: 'Το αλμυρό πρωινό σου, στη θέση του τοστ με μπέικον: ίδια γεύση, 1/3 των κορεσμένων.' }),
+    m('pr_wrap', 'b', 'Τορτίγια με γαλοπούλα καπνιστή, τυρί light & ντομάτα, ακτινίδιο', [['tortilla', 60], ['chslice', 30], ['cheese', 20], ['tomato', 100], ['kiwi', 75]], { time: 3, tip: 'Τύλιξε σφιχτά σε λαδόκολλα ή αλουμινόχαρτο και παίρνεται εύκολα στη δουλειά. Αν θες ζεστή, 1 λεπτό σε αντικολλητικό τηγάνι χωρίς λάδι.' }),
+    m('pr_wrap_m', 'b', 'Τορτίγια με γαλοπούλα καπνιστή, τυρί light & ντομάτα', [['tortilla', 60], ['chslice', 30], ['cheese', 15], ['tomato', 100]], { time: 3, ns: true, tip: 'Ολόκληρη τορτίγια, χωρίς φρούτο: έτσι βγαίνει στις θερμίδες σου. Τύλιξε σφιχτά σε λαδόκολλα για τη δουλειά.' }),
+    m('pr_tt_apple', 'b', 'Τοστ με γαλοπούλα καπνιστή, τυρί light & ντομάτα, μήλο', [['toast', 50], ['chslice', 30], ['cheese', 20], ['tomato', 120], ['apple', 175]], { time: 5 }),
+    m('pr_tt_mand', 'b', 'Τοστ με γαλοπούλα καπνιστή, τυρί light & ντομάτα, 2 μανταρίνια', [['toast', 50], ['chslice', 30], ['cheese', 20], ['tomato', 120], ['mand', 175]], { time: 5 }),
     m('pr_pancakes', 'b', 'Πανκέικ βρώμης-μπανάνας με γιαούρτι & μέλι', [['oats', 40], ['egg', 50], ['ewhite', 33], ['banana', 60], ['milk', 60], ['honey', 7], ['yog', 80]], { time: 15, recipe: 'r_pancakes' }),
     m('pr_granola', 'b', 'Γιαούρτι 0% με granola, φρούτα & chia', [['yog', 200], ['granola', 30], ['berries', 100], ['chia', 10]], { time: 2 }),
-    m('pr_corncakes', 'b', 'Καλαμποκογκοφρέτες με τυρί κρέμα light, γαλοπούλα καπνιστή & ντομάτα, πορτοκάλι', [['ricecake', 36], ['creamch', 30], ['chslice', 90], ['tomato', 120], ['orange', 160]], { time: 3, tip: 'Άλειψε λεπτά το τυρί κρέμα στις γκοφρέτες και βάλε από πάνω γαλοπούλα και ντομάτα σε φέτες. Φτιάξ\' τες τη στιγμή που τρως, για να μένουν τραγανές.' }),
+    m('pr_corncakes', 'b', 'Καλαμποκογκοφρέτες με τυρί light, γαλοπούλα καπνιστή & ντομάτα, πορτοκάλι', [['ricecake', 36], ['cheese', 20], ['chslice', 30], ['tomato', 120], ['orange', 160]], { time: 3, tip: 'Μοίρασε τη φέτα τυρί στις γκοφρέτες και βάλε από πάνω γαλοπούλα και ντομάτα σε φέτες. Φτιάξ\' τες τη στιγμή που τρως, για να μένουν τραγανές.' }),
     // ΣΝΑΚ (~150-220)
     m('sn_apple_cashew', 's', 'Μήλο + κάσιους', [['apple', 160], ['cashew', 15]]),
     m('sn_mand_peanut', 's', 'Μανταρίνια + φυστίκια ανάλατα', [['mand', 160], ['peanut', 15]]),
@@ -109,19 +108,19 @@
     m('sn_pear_cheese', 's', 'Αχλάδι, τυρί light & φρυγανιά', [['pear', 170], ['cheese', 20], ['rusk', 9]]),
     m('sn_light', 's', 'Μανταρίνια', [['mand', 160]]),
     // ΜΕΣΗΜΕΡΙΑΝΑ (~550-630)
-    m('l_lentils', 'l', 'Φακές σούπα με καρότο, ψωμί & φέτα light', [['lentils', 80], ['carrot', 70], ['onion', 50], ['tomcan', 100], ['oil', 9], ['bread', 30], ['feta', 20]], { recipe: 'r_lentils', batch: true }),
+    m('l_lentils', 'l', 'Φακές σούπα με καρότο, ψωμί & φέτα light', [['lentils', 80], ['carrot', 70], ['onion', 50], ['tomcan', 100], ['oil', 9], ['bread', 30], ['feta', 40]], { recipe: 'r_lentils', batch: true }),
     m('l_arakas', 'l', 'Αρακάς λαδερός με πατάτα & καρότο, φέτα light & ψωμί', [['peas', 125], ['potato', 120], ['carrot', 70], ['onion', 50], ['tomcan', 100], ['oil', 9], ['feta', 40], ['bread', 50]], { recipe: 'r_arakas', batch: true }),
-    m('l_salmon_pot', 'l', 'Σολομός φούρνου με λεμόνι, baby πατάτες & σαλάτα', [['salmon', 150], ['potato', 150], ['oil', 9], ['lemon', 15], ['lettuce', 50], ['tomato', 120], ['carrot', 50]], { recipe: 'r_salmon_pot' }),
-    m('l_fishcakes', 'l', 'Κροκέτες σολομού στο air fryer με σπιτικό τζατζίκι & σαλάτα', [['salmon', 130], ['potato', 120], ['oats', 15], ['egg', 25], ['onion', 20], ['oil', 4.5], ['lemon', 15], ['yog', 60], ['lettuce', 50], ['tomato', 120], ['carrot', 50]], { recipe: 'r_fishcakes' }),
-    m('l_bolognese', 'l', 'Μακαρόνια με μοσχαρίσιο κιμά', [['pasta', 65], ['beefmince', 120], ['tomcan', 200], ['onion', 50], ['carrot', 35], ['oil', 6], ['parm', 5]], { recipe: 'r_bolognese', batch: true }),
+    m('l_salmon_pot', 'l', 'Σολομός φούρνου με λεμόνι, baby πατάτες & σαλάτα', [['salmon', 180], ['potato', 150], ['oil', 9], ['lemon', 15], ['lettuce', 50], ['tomato', 120], ['carrot', 50]], { recipe: 'r_salmon_pot' }),
+    m('l_fishcakes', 'l', 'Κροκέτες σολομού στο air fryer με σπιτικό τζατζίκι & σαλάτα', [['salmon', 160], ['potato', 120], ['oats', 15], ['egg', 25], ['onion', 20], ['oil', 4.5], ['lemon', 15], ['yog', 60], ['lettuce', 50], ['tomato', 120], ['carrot', 50]], { recipe: 'r_fishcakes' }),
+    m('l_bolognese', 'l', 'Μακαρόνια με μοσχαρίσιο κιμά', [['pasta', 65], ['beefmince', 160], ['tomcan', 200], ['onion', 50], ['carrot', 35], ['oil', 6], ['parm', 5]], { recipe: 'r_bolognese', batch: true }),
     m('l_greens', 'l', 'Χόρτα βραστά με ελαιόλαδο & λεμόνι, ψητό κοτόπουλο, φέτα light & ψωμί', [['greens', 300], ['oil', 9], ['lemon', 15], ['chicken', 140], ['feta', 30], ['bread', 50]], { time: 15, tip: 'Τα έτοιμα βραστά χόρτα (Σκλαβενίτη ή κατεψυγμένα) απλώς τα ζεσταίνεις. Πολύ πλούσια σε φυλλικό οξύ. Το κοτόπουλο: σχάρα ή air fryer 200°C για 14-16′.' }),
     m('l_souvlaki_home', 'l', 'Σπιτικά σουβλάκια κοτόπουλο σε πίτα με τζατζίκι & σαλάτα', [['chicken', 150], ['pita', 85], ['tzatziki', 60], ['tomato', 60], ['onion', 20], ['oil', 4.5], ['lettuce', 50], ['tomato', 60], ['carrot', 35]], { recipe: 'r_souvlaki' }),
-    m('l_curry', 'l', 'Κοτόπουλο κάρυ με γιαούρτι, σπανάκι & ρύζι, σαλάτα', [['chicken', 150], ['yog', 100], ['onion', 50], ['tomcan', 100], ['spinach', 60], ['oil', 6], ['rice', 50], ['lettuce', 50], ['tomato', 60], ['carrot', 50]], { recipe: 'r_curry', batch: true }),
-    m('l_chburger', 'l', 'Μπιφτέκι κοτόπουλου με πατάτες air fryer, σάλτσα γιαουρτιού & σαλάτα', [['chburger', 1], ['yog', 80], ['potato', 200], ['oil', 4.5], ['lettuce', 50], ['tomato', 120], ['carrot', 50], ['oil', 4.5], ['lemon', 15]], { recipe: 'r_chburger' }),
-    m('l_chburger_rice', 'l', 'Μπιφτέκι κοτόπουλου με ρύζι, σάλτσα γιαουρτιού & σαλάτα', [['chburger', 1], ['rice', 50], ['yog', 80], ...salad], { recipe: 'r_chburger' }),
+    m('l_curry', 'l', 'Κοτόπουλο κάρυ με γιαούρτι, σπανάκι & ρύζι, σαλάτα', [['chicken', 200], ['yog', 100], ['onion', 50], ['tomcan', 100], ['spinach', 60], ['oil', 6], ['rice', 50], ['lettuce', 50], ['tomato', 60], ['carrot', 50]], { recipe: 'r_curry', batch: true }),
+    m('l_chburger', 'l', 'Μπιφτέκι κοτόπουλου με πατάτες air fryer, σάλτσα γιαουρτιού & σαλάτα', [['chburger', 1], ['yog', 150], ['potato', 200], ['oil', 4.5], ['lettuce', 50], ['tomato', 120], ['carrot', 50], ['oil', 4.5], ['lemon', 15]], { recipe: 'r_chburger' }),
+    m('l_chburger_rice', 'l', 'Μπιφτέκι κοτόπουλου με ρύζι, σάλτσα γιαουρτιού & σαλάτα', [['chburger', 1], ['rice', 50], ['yog', 150], ...salad], { recipe: 'r_chburger' }),
     // ΒΡΑΔΙΝΑ (~380-470)
-    m('d_toast', 'd', 'Τοστ με γαλοπούλα καπνιστή & τυρί light, σαλάτα, γιαούρτι με μήλο & κανέλα', [['toast', 50], ['chslice', 75], ['cheese', 20], ['tomato', 60], ['lettuce', 50], ['carrot', 50], ['yog', 100], ['apple', 160]], { time: 10 }),
-    m('d_quick_plate', 'd', 'Γρήγορο πιάτο: γαλοπούλα καπνιστή, φέτα light, ψωμί, ντομάτα & ελιές', [['chslice', 105], ['feta', 25], ['bread', 60], ['tomato', 150], ['olives', 15], ['oil', 4.5]], { time: 5 }),
+    m('d_toast', 'd', 'Τοστ με γαλοπούλα καπνιστή & τυρί light, σαλάτα, γιαούρτι με μήλο & κανέλα', [['toast', 50], ['chslice', 45], ['cheese', 20], ['tomato', 60], ['lettuce', 50], ['carrot', 50], ['yog', 150], ['apple', 160]], { time: 10 }),
+    m('d_quick_plate', 'd', 'Γρήγορο πιάτο: γαλοπούλα καπνιστή, φέτα light, ψωμί, ντομάτα & ελιές', [['chslice', 60], ['feta', 35], ['bread', 60], ['tomato', 150], ['olives', 15], ['oil', 4.5]], { time: 5 }),
     m('d_souvlaki', 'd', 'Σπιτικά σουβλάκια κοτόπουλο σε πίτα με τζατζίκι & σαλάτα', [['chicken', 110], ['pita', 85], ['tzatziki', 40], ['tomato', 60], ['onion', 20], ['oil', 3], ['lettuce', 50], ['carrot', 35]], { recipe: 'r_souvlaki', time: 20 }),
     m('d_beefburger', 'd', 'Σπιτικό burger μοσχαρίσιο σε ψωμάκι με τυρί light, ντομάτα & σάλτσα γιαουρτιού-μουστάρδας', [['bun', 70], ['beefmince', 120], ['cheese', 20], ['tomato', 60], ['lettuce', 30], ['onion', 20], ['yog', 30], ['mustard', 5]], { recipe: 'r_beefburger', time: 20 }),
     m('d_porkchop', 'd', 'Χοιρινό μπριζολάκι σχάρας με σαλάτα & ψωμί', [['porkchop', 150], ['bread', 30], ['lettuce', 80], ['tomato', 150], ['carrot', 50], ['oil', 9], ['lemon', 15]], { recipe: 'r_porkchop', time: 15 }),
@@ -139,37 +138,37 @@
   // 30 ημέρες. Ημέρα 1 = Πέμπτη 17/12/2026
   const P = [
     // Εβδομάδα 1
-    ['pr_corncakes', 'sn_mand_peanut', 'l_curry', 'sn_apple_cashew', 'd_beefburger', 'Μέρα 1 του κύκλου: ζύγισμα & μέση το πρωί, πριν φας.'],
-    ['pr_turkey_toast', 'sn_orange_pist', 'l_salmon_pot', 'sn_yog_honey', 'd_souvlaki', 'Πάρε τα έτοιμα της εβδομάδας: μπιφτέκια κοτόπουλου, τζατζίκι, γαλοπούλα καπνιστή, granola.'],
-    ['pr_granola', 'sn_light', 'o_souvlaki', 'sn_orange_pist', 'd_toast', 'Μέρα σουβλακιού: η παραγγελία σου γράφεται στο μεσημεριανό.'],
-    ['pr_wrap', 'sn_yog_honey', 'l_lentils', 'sn_mand_peanut', 'd_souvlaki', 'Κυριακή: έλεγξε τη λίστα με τα ψώνια της νέας εβδομάδας.'],
-    ['pr_turkey_toast', 'sn_rusk_pb', 'l_chburger_rice', 'sn_apple_cashew', 'd_porkchop', ''],
-    ['pr_wrap', 'sn_light', 'l_bolognese', 'sn_yog_honey', 'o_kfc', 'Βράδυ KFC, μέσα στο πρόγραμμα. Χωρίς ενοχές, με επιλογή.'],
-    ['pr_pancakes', 'sn_oatbar', 'l_chburger', 'sn_pear_cheese', 'd_quick_plate', ''],
+    ['pr_wrap', 'sn_yog_honey', 'l_lentils', 'sn_mand_peanut', 'd_souvlaki', 'sn_mand_peanut', 'l_curry', 'sn_apple_cashew', 'd_beefburger', 'Μέρα 1 του κύκλου: ζύγισμα & μέση το πρωί, πριν φας.'],
+    ['pr_pancakes', 'sn_ricecakes', 'l_chburger_rice', 'sn_apple_cashew', 'd_beefburger', 'sn_orange_pist', 'l_salmon_pot', 'sn_yog_honey', 'd_souvlaki', 'Πάρε τα έτοιμα της εβδομάδας: μπιφτέκια κοτόπουλου, τζατζίκι, γαλοπούλα καπνιστή, granola.'],
+    ['pr_granola', 'sn_orange_pist', 'o_souvlaki', 'sn_light', 'd_toast', 'sn_light', 'o_souvlaki', 'sn_orange_pist', 'd_toast', 'Μέρα σουβλακιού: η παραγγελία σου γράφεται στο μεσημεριανό.'],
+    ['pr_corncakes', 'sn_oatbar', 'l_salmon_pot', 'sn_yog_honey', 'd_souvlaki', 'sn_yog_honey', 'l_lentils', 'sn_mand_peanut', 'd_souvlaki', 'Κυριακή: έλεγξε τη λίστα με τα ψώνια της νέας εβδομάδας.'],
+    ['pr_turkey_toast', 'sn_orange_pist', 'l_chburger', 'sn_rusk_pb', 'd_porkchop', 'sn_rusk_pb', 'l_chburger_rice', 'sn_apple_cashew', 'd_porkchop', ''],
+    ['pr_corncakes', 'sn_light', 'l_bolognese', 'sn_yog_honey', 'o_kfc', 'sn_light', 'l_bolognese', 'sn_yog_honey', 'o_kfc', 'Βράδυ KFC, μέσα στο πρόγραμμα. Χωρίς ενοχές, με επιλογή.'],
+    ['pr_wrap', 'sn_apple_cashew', 'l_curry', 'sn_orange_pist', 'd_porkchop', 'sn_oatbar', 'l_chburger', 'sn_pear_cheese', 'd_quick_plate', ''],
     // Εβδομάδα 2
-    ['pr_wrap', 'sn_mand_peanut', 'l_curry', 'sn_apple_cashew', 'd_porkchop', ''],
-    ['pr_pancakes', 'sn_oatbar', 'l_chburger_rice', 'sn_pear_cheese', 'd_quick_plate', ''],
-    ['pr_granola', 'sn_ricecakes', 'o_souvlaki', 'sn_light', 'd_porkchop', 'Σουβλάκι Σαββάτου.'],
-    ['pr_turkey_toast', 'sn_orange_pist', 'l_bolognese', 'sn_apple_cashew', 'd_chburger', 'Κυριακή: ψήσε μπάρες βρώμης για την εβδομάδα.'],
-    ['pr_corncakes', 'sn_yog_honey', 'l_arakas', 'sn_pear_cheese', 'd_souvlaki', ''],
-    ['pr_turkey_toast', 'sn_orange_pist', 'l_lentils', 'sn_yog_honey', 'o_pitogyro', 'Πιτόγυρο απόψε: κοτόπουλο, χωρίς πατάτες μέσα.'],
-    ['pr_granola', 'sn_ricecakes', 'l_fishcakes', 'sn_oatbar', 'd_chburger', ''],
+    ['pr_pancakes', 'sn_orange_pist', 'l_chburger_rice', 'sn_oatbar', 'd_beefburger', 'sn_mand_peanut', 'l_curry', 'sn_apple_cashew', 'd_porkchop', ''],
+    ['pr_turkey_toast', 'sn_ricecakes', 'l_bolognese', 'sn_apple_cashew', 'd_chburger', 'sn_oatbar', 'l_chburger_rice', 'sn_pear_cheese', 'd_quick_plate', ''],
+    ['pr_corncakes', 'sn_light', 'o_souvlaki', 'sn_yog_honey', 'd_porkchop', 'sn_ricecakes', 'o_souvlaki', 'sn_light', 'd_porkchop', 'Σουβλάκι Σαββάτου.'],
+    ['pr_granola', 'sn_pear_cheese', 'l_fishcakes', 'sn_light', 'd_souvlaki', 'sn_orange_pist', 'l_bolognese', 'sn_apple_cashew', 'd_chburger', 'Κυριακή: ψήσε μπάρες βρώμης για την εβδομάδα.'],
+    ['pr_wrap', 'sn_mand_peanut', 'l_curry', 'sn_pear_cheese', 'd_quick_plate', 'sn_yog_honey', 'l_arakas', 'sn_pear_cheese', 'd_souvlaki', ''],
+    ['pr_turkey_toast', 'sn_yog_honey', 'l_arakas', 'sn_ricecakes', 'o_pitogyro', 'sn_orange_pist', 'l_lentils', 'sn_yog_honey', 'o_pitogyro', 'Πιτόγυρο απόψε: κοτόπουλο, χωρίς πατάτες μέσα.'],
+    ['pr_wrap', 'sn_mand_peanut', 'l_lentils', 'sn_yog_honey', 'd_souvlaki', 'sn_ricecakes', 'l_fishcakes', 'sn_oatbar', 'd_chburger', ''],
     // Εβδομάδα 3
-    ['pr_turkey_toast', 'sn_rusk_pb', 'l_chburger_rice', 'sn_apple_cashew', 'd_porkchop', ''],
-    ['pr_pancakes', 'sn_ricecakes', 'l_chburger', 'sn_oatbar', 'd_beefburger', ''],
-    ['pr_granola', 'sn_light', 'o_souvlaki', 'sn_ricecakes', 'd_porkchop', 'Σουβλάκι Σαββάτου.'],
-    ['pr_corncakes', 'sn_mand_peanut', 'l_curry', 'sn_apple_cashew', 'd_beefburger', 'Κυριακή: ψώνια για την εβδομάδα (δες τη λίστα).'],
-    ['pr_wrap', 'sn_apple_cashew', 'l_lentils', 'sn_yog_honey', 'd_souvlaki', ''],
-    ['pr_corncakes', 'sn_yog_honey', 'l_bolognese', 'sn_light', 'o_kfc', 'Βράδυ KFC, με τη γνωστή επιλογή.'],
-    ['pr_turkey_toast', 'sn_orange_pist', 'l_salmon_pot', 'sn_yog_honey', 'd_souvlaki', ''],
+    ['pr_pancakes', 'sn_apple_cashew', 'l_chburger_rice', 'sn_ricecakes', 'd_beefburger', 'sn_rusk_pb', 'l_chburger_rice', 'sn_apple_cashew', 'd_porkchop', ''],
+    ['pr_turkey_toast', 'sn_orange_pist', 'l_curry', 'sn_apple_cashew', 'd_porkchop', 'sn_ricecakes', 'l_chburger', 'sn_oatbar', 'd_beefburger', ''],
+    ['pr_granola', 'sn_pear_cheese', 'o_souvlaki', 'sn_light', 'd_toast', 'sn_light', 'o_souvlaki', 'sn_ricecakes', 'd_porkchop', 'Σουβλάκι Σαββάτου.'],
+    ['pr_wrap', 'sn_yog_honey', 'l_lentils', 'sn_mand_peanut', 'd_souvlaki', 'sn_mand_peanut', 'l_curry', 'sn_apple_cashew', 'd_beefburger', 'Κυριακή: ψώνια για την εβδομάδα (δες τη λίστα).'],
+    ['pr_turkey_toast', 'sn_orange_pist', 'l_salmon_pot', 'sn_yog_honey', 'd_chburger', 'sn_apple_cashew', 'l_lentils', 'sn_yog_honey', 'd_souvlaki', ''],
+    ['pr_corncakes', 'sn_yog_honey', 'l_bolognese', 'sn_light', 'o_kfc', 'sn_yog_honey', 'l_bolognese', 'sn_light', 'o_kfc', 'Βράδυ KFC, με τη γνωστή επιλογή.'],
+    ['pr_granola', 'sn_apple_cashew', 'l_chburger', 'sn_oatbar', 'd_beefburger', 'sn_orange_pist', 'l_salmon_pot', 'sn_yog_honey', 'd_souvlaki', ''],
     // Εβδομάδα 4
-    ['pr_corncakes', 'sn_apple_cashew', 'l_curry', 'sn_mand_peanut', 'd_beefburger', 'Τελευταία εβδομάδα του κύκλου. Ζύγισμα & μέση σήμερα το πρωί.'],
-    ['pr_pancakes', 'sn_ricecakes', 'l_chburger', 'sn_pear_cheese', 'd_souvlaki', 'Σπιτικά σουβλάκια κοτόπουλο απόψε, σαν του σουβλατζίδικου.'],
-    ['pr_granola', 'sn_orange_pist', 'o_souvlaki', 'sn_light', 'd_toast', 'Σουβλάκι Σαββάτου.'],
-    ['pr_corncakes', 'sn_pear_cheese', 'l_bolognese', 'sn_yog_honey', 'd_chburger', 'Κυριακή: προετοιμασία (μπάρες βρώμης).'],
-    ['pr_turkey_toast', 'sn_orange_pist', 'l_chburger', 'sn_apple_cashew', 'd_porkchop', ''],
-    ['pr_wrap', 'sn_yog_honey', 'l_lentils', 'sn_light', 'o_pitogyro', 'Πιτόγυρο απόψε, με τη σωστή επιλογή.'],
-    ['pr_turkey_toast', 'sn_orange_pist', 'l_fishcakes', 'sn_yog_honey', 'd_chburger', 'Τέλος κύκλου! Αύριο ξεκινάς ξανά από τη Μέρα 1, με ζύγισμα & μέση.'],
+    ['pr_corncakes', 'sn_mand_peanut', 'l_bolognese', 'sn_apple_cashew', 'd_souvlaki', 'sn_ricecakes', 'l_chburger', 'sn_pear_cheese', 'd_souvlaki', 'Σπιτικά σουβλάκια κοτόπουλο απόψε, σαν του σουβλατζίδικου.'],
+    ['pr_turkey_toast', 'sn_rusk_pb', 'l_chburger', 'sn_orange_pist', 'd_porkchop', 'sn_apple_cashew', 'l_curry', 'sn_mand_peanut', 'd_beefburger', 'Τελευταία εβδομάδα του κύκλου. Ζύγισμα & μέση σήμερα το πρωί.'],
+    ['pr_granola', 'sn_light', 'o_souvlaki', 'sn_pear_cheese', 'd_chburger', 'sn_orange_pist', 'o_souvlaki', 'sn_light', 'd_toast', 'Σουβλάκι Σαββάτου.'],
+    ['pr_pancakes', 'sn_pear_cheese', 'l_curry', 'sn_apple_cashew', 'd_quick_plate', 'sn_pear_cheese', 'l_bolognese', 'sn_yog_honey', 'd_chburger', 'Κυριακή: προετοιμασία (μπάρες βρώμης).'],
+    ['pr_corncakes', 'sn_apple_cashew', 'l_chburger', 'sn_oatbar', 'd_porkchop', 'sn_orange_pist', 'l_chburger', 'sn_apple_cashew', 'd_porkchop', ''],
+    ['pr_turkey_toast', 'sn_yog_honey', 'l_lentils', 'sn_ricecakes', 'o_pitogyro', 'sn_yog_honey', 'l_lentils', 'sn_light', 'o_pitogyro', 'Πιτόγυρο απόψε, με τη σωστή επιλογή.'],
+    ['pr_turkey_toast', 'sn_orange_pist', 'l_fishcakes', 'sn_yog_honey', 'd_chburger', 'sn_orange_pist', 'l_fishcakes', 'sn_yog_honey', 'd_chburger', 'Τέλος κύκλου! Αύριο ξεκινάς ξανά από τη Μέρα 1, με ζύγισμα & μέση.'],
     
   ];
 
@@ -178,7 +177,7 @@
   const PROF = {
     k: { name: 'Κωνσταντίνος', voc: 'Κωνσταντίνε', map: {}, scale: null },
     m: { name: 'Μανταλένα', voc: 'Μανταλένα', map: { pr_wrap: 'pr_wrap_m', o_souvlaki: 'o_souvlaki_m', o_kfc: 'o_kfc_m', o_pitogyro: 'o_pitogyro_m', sn_egg_carrot: 'sn_rc_cheese', pr_turkey_toast: 'pr_tt_apple' },
-      dayMap: { '5-b': 'pr_tt_mand', '11-b': 'pr_tt_mand', '15-b': 'pr_tt_mand', '26-b': 'pr_tt_mand' }, // εναλλάξ μήλο / μανταρίνια
+      dayMap: { '9-b': 'pr_tt_mand', '13-b': 'pr_tt_mand', '16-b': 'pr_tt_mand', '27-b': 'pr_tt_mand' }, // εναλλάξ μήλο / μανταρίνια
       scale: { starch: 0.62, fruit: 0.9, prot: 0.82, fat: 0.85, veg: 1 } }
   };
   const GRP = {
