@@ -140,6 +140,7 @@
     m('d_light', 'd', 'Ελαφρύ βραδινό: γιαούρτι με μέλι & ακτινίδιο', [['yog', 200], ['honey', 7], ['kiwi', 75]], { time: 2 }),
     // ΕΞΩ / ΓΙΟΡΤΕΣ
     m('o_souvlaki', 'x', 'ΕΞΩ: Σουβλατζίδικο, 1 πίτα καλαμάκι κοτόπουλο + 1 καλαμάκι σκέτο + σαλάτα', [['o_pita_ch', 1], ['o_kal_ch', 1], ['o_salad', 1]], { out: 1 }),
+    m('o_souvlaki_m', 'x', 'ΕΞΩ: Σουβλατζίδικο, 1 πίτα καλαμάκι κοτόπουλο + μισή σαλάτα (τη μοιράζεστε)', [['o_pita_ch', 1], ['o_salad', 0.5]], { out: 1 }),
     m('o_pitogyro', 'x', 'ΕΞΩ: 1 πίτα γύρος κοτόπουλο χωρίς πατάτες + νερό ή zero', [['o_gyro_ch', 1]], { out: 1 }),
     m('o_kfc', 'x', 'ΕΞΩ: KFC, Fillet burger + coleslaw, χωρίς πατάτες, νερό ή zero', [['o_kfc_burger', 1], ['o_kfc_coleslaw', 1]], { out: 1 }),
   ];
@@ -185,7 +186,7 @@
   // scale: συντελεστής ποσότητας ανά ομάδα τροφίμων (ισχύει μόνο για τα αρχικά γεύματα του προγράμματος).
   const PROF = {
     k: { name: 'Κωνσταντίνος', voc: 'Κωνσταντίνε', map: {}, scale: null },
-    m: { name: 'Μανταλένα', voc: 'Μανταλένα', map: { pr_wrap: 'pr_wrap_m', sn_egg_carrot: 'sn_rc_cheese', l_spanakorizo: 'l_greens', pr_turkey_toast: 'pr_tt_apple' },
+    m: { name: 'Μανταλένα', voc: 'Μανταλένα', map: { pr_wrap: 'pr_wrap_m', o_souvlaki: 'o_souvlaki_m', sn_egg_carrot: 'sn_rc_cheese', l_spanakorizo: 'l_greens', pr_turkey_toast: 'pr_tt_apple' },
       dayMap: { '3-b': 'pr_tt_mand', '13-b': 'pr_tt_mand', '20-b': 'pr_tt_mand', '27-b': 'pr_tt_mand' }, // εναλλάξ μήλο / μανταρίνια
       scale: { starch: 0.62, fruit: 0.9, prot: 0.82, fat: 0.85, veg: 1 } }
   };
