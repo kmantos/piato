@@ -350,7 +350,7 @@ function renderShop() {
 // ---------- ΙΣΟΔΥΝΑΜΑ
 const GROUPS = [
   ['Άμυλο', '≈ 100 kcal', 100, 'pot', ['bread', 'toast', 'rusk', 'ricecake', 'rice', 'pasta', 'orzo', 'potato', 'sweetpot', 'oats', 'pita', 'tortilla', 'lentils']],
-  ['Πρωτεΐνη', '≈ 150 kcal', 150, 'fish', ['chicken', 'thigh', 'chslice', 'turkey', 'pork', 'beef', 'beefmince', 'salmon', 'tuna', 'egg', 'ewhite', 'yog']],
+  ['Πρωτεΐνη', '≈ 150 kcal', 150, 'fish', ['chicken', 'thigh', 'chslice', 'turkey', 'pork', 'beef', 'beefmince', 'salmon', 'egg', 'ewhite', 'yog']],
   ['Γαλακτοκομικά & τυριά', '≈ 80 kcal', 80, 'drop', ['yog', 'milk', 'feta', 'cheese', 'mozz']],
   ['Φρούτα', '≈ 60 kcal', 60, 'apple', ['apple', 'orange', 'mand', 'pear', 'kiwi', 'banana', 'berries', 'pomeg']],
   ['Λίπος', '≈ 45 kcal', 45, 'leaf', ['oil', 'pist', 'cashew', 'peanut', 'pb', 'olives', 'chia']]
