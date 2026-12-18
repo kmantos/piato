@@ -147,10 +147,10 @@
     ['pr_corncakes', 'sn_light', 'l_bolognese', 'sn_yog_honey', 'o_kfc', 'Βράδυ KFC, μέσα στο πρόγραμμα. Χωρίς ενοχές, με επιλογή.'],
     ['pr_wrap', 'sn_orange_pist', 'l_chburger_rice', 'sn_apple_cashew', 'd_chicken_salad', ''],
     // Εβδομάδα 2
-    ['pr_granola', 'sn_mand_peanut', 'l_chburger_rice', 'sn_ricecakes', 'd_omelet', ''],
+    ['pr_granola', 'sn_mand_peanut', 'l_bolognese', 'sn_ricecakes', 'd_omelet', ''],
     ['pr_corncakes', 'sn_mand_peanut', 'l_lentils', 'sn_rusk_pb', 'd_wrap', ''],
     ['pr_turkey_toast', 'sn_yog_honey', 'o_souvlaki', 'sn_apple_cashew', 'd_chicken_salad', 'Σουβλάκι Σαββάτου.'],
-    ['pr_corncakes', 'sn_orange_pist', 'l_bolognese', 'sn_oatbar', 'd_pizza', 'Κυριακή: ψήσε μπάρες βρώμης για την εβδομάδα.'],
+    ['pr_corncakes', 'sn_orange_pist', 'l_chburger_rice', 'sn_oatbar', 'd_pizza', 'Κυριακή: ψήσε μπάρες βρώμης για την εβδομάδα.'],
     ['pr_wrap', 'sn_apple_cashew', 'l_arakas', 'sn_oatbar', 'd_chicken_salad', ''],
     ['pr_turkey_toast', 'sn_light', 'l_fishcakes', 'sn_yog_honey', 'o_pitogyro', 'Πιτόγυρο απόψε: κοτόπουλο, χωρίς πατάτες μέσα.'],
     ['pr_granola', 'sn_ricecakes', 'l_curry', 'sn_orange_pist', 'd_chburger', ''],
