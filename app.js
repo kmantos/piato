@@ -353,7 +353,7 @@ const GROUPS = [
   ['Πρωτεΐνη', '≈ 150 kcal', 150, 'fish', ['chicken', 'thigh', 'chslice', 'turkey', 'pork', 'beef', 'beefmince', 'bream', 'salmon', 'egg', 'ewhite', 'yog']],
   ['Γαλακτοκομικά & τυριά', '≈ 80 kcal', 80, 'drop', ['yog', 'milk', 'feta', 'cheese', 'mozz']],
   ['Φρούτα', '≈ 60 kcal', 60, 'apple', ['apple', 'orange', 'mand', 'pear', 'kiwi', 'banana', 'berries', 'pomeg']],
-  ['Λίπος', '≈ 45 kcal', 45, 'leaf', ['oil', 'pist', 'cashew', 'peanut', 'pb', 'avocado', 'olives', 'chia']]
+  ['Λίπος', '≈ 45 kcal', 45, 'leaf', ['oil', 'pist', 'cashew', 'peanut', 'pb', 'olives', 'chia']]
 ];
 function renderSwaps() {
   $('swapGrid').innerHTML = GROUPS.map(([t, kt, kc, icn, ids]) => `<div class="glass pad"><h3 class="row">${ic(icn, 'color:var(--sky)')}${t}<span class="sp"></span><span class="cnt">${kt}</span></h3><div class="scroll"><table class="stack"><thead><tr><th>Τρόφιμο</th><th>Ποσότητα</th><th>Οικιακή μονάδα</th></tr></thead><tbody>${ids.map(f => { const g = Math.max(5, Math.round(kc / F[f].k * 100 / 5) * 5); const h = hh(f, g); return `<tr><td>${esc(F[f].n)}</td><td class="n" style="white-space:nowrap">${h.q} ${F[f].st === 'ωμό' ? '<span class="tag">ωμό</span>' : ''}</td><td class="small mute">${esc(h.h)}</td></tr>`; }).join('')}</tbody></table></div></div>`).join('') +
