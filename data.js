@@ -94,6 +94,7 @@
     m('pr_pancakes', 'b', 'Πανκέικ βρώμης-μπανάνας με γιαούρτι & μέλι', [['oats', 40], ['egg', 50], ['ewhite', 33], ['banana', 60], ['milk', 60], ['honey', 7], ['yog', 80]], { time: 15, recipe: 'r_pancakes' }),
     m('pr_granola', 'b', 'Γιαούρτι 0% με granola, φρούτα & chia', [['yog', 200], ['granola', 30], ['berries', 100], ['chia', 10]], { time: 2 }),
     m('pr_corncakes', 'b', 'Καλαμποκογκοφρέτες με τυρί light, γαλοπούλα καπνιστή & ντομάτα, πορτοκάλι', [['ricecake', 30], ['cheese', 20], ['chslice', 60], ['tomato', 120], ['orange', 160]], { time: 3, tip: 'Μοίρασε τη φέτα τυρί στις γκοφρέτες και βάλε από πάνω γαλοπούλα και ντομάτα σε φέτες. Φτιάξ\' τες τη στιγμή που τρως, για να μένουν τραγανές.' }),
+    m('pr_corncakes_m', 'b', 'Καλαμποκογκοφρέτες με τυρί light, γαλοπούλα καπνιστή & ντομάτα, πορτοκάλι', [['ricecake', 18], ['cheese', 15], ['chslice', 45], ['tomato', 120], ['orange', 145]], { time: 3, ns: true, tip: 'Μοίρασε τη φέτα τυρί στις γκοφρέτες και βάλε από πάνω γαλοπούλα και ντομάτα σε φέτες. Φτιάξ\' τες τη στιγμή που τρως, για να μένουν τραγανές.' }),
     // ΣΝΑΚ (~150-220)
     m('sn_apple_cashew', 's', 'Μήλο + κάσιους', [['apple', 160], ['cashew', 15]]),
     m('sn_mand_peanut', 's', 'Μανταρίνια + φυστίκια ανάλατα', [['mand', 160], ['peanut', 15]]),
@@ -176,7 +177,7 @@
   // scale: συντελεστής ποσότητας ανά ομάδα τροφίμων (ισχύει μόνο για τα αρχικά γεύματα του προγράμματος).
   const PROF = {
     k: { name: 'Κωνσταντίνος', voc: 'Κωνσταντίνε', map: {}, scale: null },
-    m: { name: 'Μανταλένα', voc: 'Μανταλένα', map: { pr_wrap: 'pr_wrap_m', o_souvlaki: 'o_souvlaki_m', o_kfc: 'o_kfc_m', o_pitogyro: 'o_pitogyro_m', sn_egg_carrot: 'sn_rc_cheese', pr_turkey_toast: 'pr_tt_apple' },
+    m: { name: 'Μανταλένα', voc: 'Μανταλένα', map: { pr_wrap: 'pr_wrap_m', pr_corncakes: 'pr_corncakes_m', o_souvlaki: 'o_souvlaki_m', o_kfc: 'o_kfc_m', o_pitogyro: 'o_pitogyro_m', sn_egg_carrot: 'sn_rc_cheese', pr_turkey_toast: 'pr_tt_apple' },
       dayMap: { '9-b': 'pr_tt_mand', '13-b': 'pr_tt_mand', '16-b': 'pr_tt_mand', '27-b': 'pr_tt_mand' }, // εναλλάξ μήλο / μανταρίνια
       scale: { starch: 0.62, fruit: 0.9, prot: 0.82, fat: 0.85, veg: 1 } }
   };
